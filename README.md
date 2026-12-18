@@ -16,16 +16,17 @@ It can also run against **our own catalogue server** instead of the public servi
 |---|---|
 | Zenith at a place and time (precession, nutation, aberration) | In the browser, with [astronomy-engine](https://github.com/cosinekitty/astronomy). Checked against astropy to ≈5″ (`src/sky/zenith.test.ts`). |
 | Local time at the chosen place, including historical DST | `@photostructure/tz-lookup` + `Intl` (`src/sky/time.ts`) |
-| Gaia DR3 stars around the zenith | [CDS VizieR](https://vizier.cds.unistra.fr/) cone search (`I/355/gaiadr3`), falling back to [GAVO](https://dc.g-vo.org/) TAP (`gaia.dr3lite`) if VizieR is down (`src/sky/gaia.ts`) |
+| Gaia DR4 stars around the zenith | ESA's TAP (`gaiadr4.gaia_source`) through the gateway in `proxy/worker.js` (`POST /v1/cone`, contract in `src/api/contract.ts`). Without `VITE_API_BASE`, the build shows Gaia DR3 from [CDS VizieR](https://vizier.cds.unistra.fr/) (`I/355/gaiadr3`) and [GAVO](https://dc.g-vo.org/) instead (`src/sky/gaia.ts`) |
 | Naked-eye stars (G < 6) | Bundled: `public/naked-eye.json` |
 | HR diagram background | Bundled: `public/hr-density.png`, a 2-D histogram of 1.9 M Gaia stars within 200 pc |
-| Has anyone written about it? | SIMBAD TAP (CDS): is `Gaia DR3 <id>` an identifier of a catalogued object, and in how many papers (`src/sky/simbad.ts`) |
-| DR4 epoch astrometry | Today: ESA's DR4 pre-release, bundled (`public/dr4-preview.json`). After 2 Dec 2026: ESA DataLink through `proxy/worker.js`. Parsed and fitted (position, parallax, proper motion) in the browser (`src/dr4/`) |
+| Has anyone written about it? | SIMBAD TAP (CDS): is the star's `Gaia DR3` or `Gaia DR4` identifier of a catalogued object, and in how many papers (`src/sky/simbad.ts`) |
+| DR4 epoch astrometry | Each star's own, from ESA DataLink through `proxy/worker.js`, loaded when the visitor asks. Nothing else is shown: no example or stand-in stars. Parsed and fitted (position, parallax, proper motion) in the browser (`src/dr4/`) |
+| DR4 raw pixels | The Sky Mapper and AF1–AF9 sample windows of each pass (`EPOCH_IMAGE`, about 1 MB), loaded on a second button and drawn to scale (`src/dr4/pixels.ts`, `drawPixels` in `src/draw/dr4.ts`) |
 | Kind of star and size | From its position relative to the main sequence on the HR diagram; radius from luminosity and temperature (`src/sky/classify.ts`) |
 | Constellation | IAU boundaries via astronomy-engine; finder chart from bundled `public/sky-chart.json` (`src/sky/constellation.ts`), with the country below drawn under it (Natural Earth 1:50m via `world-atlas`, `src/sky/country.ts`); it can also be laid on the map at true size |
 | A star's number in words | The 63-bit source_id, scrambled reversibly and split into eleven word choices (32 × 16 × 64⁹ = 2⁶³ sentences, one per ID), with Spanish and Catalan agreement (`src/names/`) |
-| Find a star again | Gaia DR3 lookup by source_id (VizieR, GAVO fallback), then the point on Earth where it is at the zenith (`subStellarPoint` in `src/sky/zenith.ts`) |
-| Observation record | Drawn on a `<canvas>`, saved with jsPDF (`src/certificate/`) |
+| Find a star again | Gaia lookup by source_id (`GET /v1/stars/<id>`; VizieR and GAVO for DR3 builds), then the point on Earth where it is at the zenith (`subStellarPoint` in `src/sky/zenith.ts`) |
+| Observation record | Drawn on a `<canvas>`, saved with jsPDF (`src/certificate/`). An optional second page (`epochPage.ts`) holds the star's own DR4 passes, path across the sky, residuals and raw pixels, drawn from the data the visitor loaded (both products are fetched at once, `src/state/useEpochData.ts`) |
 | Place names | OpenStreetMap Nominatim |
 
 Why not the ESA Gaia archive directly? It sends no CORS headers, so browsers can't call it. VizieR's *TAP* endpoint is unusable from browsers too (it sends `Access-Control-Allow-Origin` twice). Wide magnitude-limited cones are slow on every mirror, which is why the naked-eye stars ship with the site and the "bright" depth probes a small cone before choosing its radius.
@@ -60,7 +61,7 @@ The bundled data files are built once and committed. To rebuild them (needs Pyth
 python3 scripts/naked_eye_stars.py
 python3 scripts/hr_density.py
 python3 scripts/sky_chart.py
-python3 scripts/dr4_prerelease.py path/to/GAIA_DR4_PRERELEASE_EPOCH_ASTROMETRY_RAW.xml   # see the script for the download
+python3 scripts/dr4_prerelease.py path/to/GAIA_DR4_PRERELEASE_EPOCH_ASTROMETRY_RAW.xml   # test fixtures only; see the script for the download
 ```
 
 ## Deploy
@@ -74,4 +75,4 @@ Every build writes a Content-Security-Policy that allows only the services in `s
 An independent project using ESA Gaia data; not affiliated with or endorsed by ESA.
 
 
-Star data: ESA/Gaia/DPAC, Gaia DR3 — served by CDS VizieR (Strasbourg) and GAVO (Heidelberg). DR4 preview: ESA/Gaia/DPAC, Gaia DR4 pre-release (June 2026). Literature: SIMBAD, CDS, Strasbourg. Map data © OpenStreetMap contributors. Constellation figures, boundaries, names and the Hipparcos chart stars come from [d3-celestial](https://github.com/ofrohn/d3-celestial) © Olaf Frohn (BSD 3-clause). This work has made use of data from the European Space Agency (ESA) mission Gaia, processed by the Gaia Data Processing and Analysis Consortium (DPAC).
+Star data: ESA/Gaia/DPAC, Gaia DR4 — served by ESA's Gaia archive. Gaia DR3 (CDS VizieR, GAVO) for builds without the gateway. DR4 preview: ESA/Gaia/DPAC, Gaia DR4 pre-release (June 2026). Literature: SIMBAD, CDS, Strasbourg. Map data © OpenStreetMap contributors. Constellation figures, boundaries, names and the Hipparcos chart stars come from [d3-celestial](https://github.com/ofrohn/d3-celestial) © Olaf Frohn (BSD 3-clause). This work has made use of data from the European Space Agency (ESA) mission Gaia, processed by the Gaia Data Processing and Analysis Consortium (DPAC).

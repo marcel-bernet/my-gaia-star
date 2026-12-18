@@ -20,4 +20,5 @@ export default tseslint.config(
     files: ['proxy/**/*.js'],
     languageOptions: { globals: { ...globals.serviceworker } },
   },
+  { files: ['proxy/dev-server.mjs'], languageOptions: { globals: globals.node } },
 );

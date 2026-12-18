@@ -68,7 +68,7 @@ export const en = {
   'fact.rv.away': 'away from us',
   'fact.rv.towards': 'towards us',
   'fact.position': 'Position',
-  'fact.id': 'Gaia DR3',
+  'fact.id': 'Gaia {release}',
   'action.certificate': 'Observation record',
   'action.share': 'Share',
   'share.title': 'Share your star',
@@ -88,7 +88,7 @@ export const en = {
   'share.instagram.shared': 'Pick Instagram, then add the copied link with a link sticker.',
   'share.subject': 'I found my star ✨',
   'share.aStar': 'A star',
-  'share.text.name': '✨ The star above me: Gaia DR3 {id}, “{name}”',
+  'share.text.name': '✨ The star above me: Gaia {release} {id}, “{name}”',
   'share.text.what': '{what}, straight above {place} on {moment}.',
   'share.text.whatFar': '{what}, {ly} light-years away, straight above {place} on {moment}.',
   'share.text.known': '🔭 Astronomers know it as {name}.',
@@ -178,11 +178,11 @@ export const en = {
   'about.p2':
     'Stars are drawn on the map beneath where they shine: one degree of sky away from the zenith becomes one degree on the ground, in the same compass direction.',
   'about.p3':
-    'Everything runs in your browser. Star data comes from Gaia DR3 served by CDS VizieR (Strasbourg) and GAVO (Heidelberg); the literature check from SIMBAD (CDS); the DR4 preview from ESA’s June 2026 pre-release; place names from OpenStreetMap Nominatim; the map from OpenStreetMap; constellation charts from d3-celestial (Olaf Frohn).',
+    'Everything runs in your browser except one small gateway, which asks ESA’s Gaia archive for stars on your behalf because the archive cannot be called from a web page. The gateway sees the position of your zenith so it can find your stars, and is set up not to log it. Star data comes from Gaia DR4 (ESA); the literature check from SIMBAD (CDS); place names from OpenStreetMap Nominatim; the map from OpenStreetMap; constellation charts from d3-celestial (Olaf Frohn).',
   close: 'Close',
   language: 'Language',
   'about.p4':
-    'On 2 December 2026 Gaia DR4 publishes, for the first time, the raw measurements behind the catalogue: every pass over every star, and the pixels Gaia recorded. When it does, each star here will show its own.',
+    'On 2 December 2026 Gaia DR4 published, for the first time, the raw measurements behind the catalogue: every pass over every star, and the pixels Gaia recorded. Each star here shows its own passes.',
   kicker: 'A public window on ESA’s Gaia catalogue',
   'stat.dr3': 'stars in Gaia DR3',
   'stat.dr4': 'sources in Gaia DR4',
@@ -198,7 +198,7 @@ export const en = {
   'papers.one': 'one paper',
   'papers.many': '{n} papers',
   fig: 'Fig. {n}',
-  'table.measurements': 'Gaia DR3 measurements',
+  'table.measurements': 'Gaia {release} measurements',
   table: 'Table {n}',
   'dr4.kicker': 'Gaia DR4 · preview',
   'dr4.title': 'Every time Gaia looked',
@@ -210,17 +210,34 @@ export const en = {
   'dr4.lead.out':
     'On {date} ESA published Gaia’s raw observations: every pass the spacecraft made over each star, and the position it measured on each CCD. For almost every star, no one has looked at them yet.',
   'dr4.standin.out':
-    'This site is not connected to the Gaia DR4 archive yet, so the figures below show a real star from ESA’s June 2026 pre-release, about as bright as yours, drawn in white.',
-  'dr4.standin':
-    'Until then, the figures below show a real star from ESA’s June 2026 pre-release, about as bright as yours, drawn in white. Your star’s own measurements will replace it, in orange.',
+    'This version of the site is not connected to the Gaia DR4 archive, so your star’s own measurements can’t be shown.',
+  'dr4.standin': 'Your star’s own measurements will appear here once Gaia DR4 is out.',
+  'dr4.idle':
+    'Your star’s own measurements and pixels (about 1 MB) come from ESA’s archive, which needs 30–60 seconds. Loading starts {s} seconds after you pick a star; press the button to start now.',
+  'dr4.retry': 'Try again',
+  'dr4.load': 'Load this star’s own passes and pixels',
+  'dr4.loading': 'Asking ESA’s archive for your star’s own measurements and pixels from Gaia DR4.',
+  'dr4.loading.label': 'Fetching from ESA’s Gaia archive',
+  'dr4.waited': '{s} s · usually 30–40',
+  'dr4.slow': 'ESA is slow today, still waiting',
+  'dr4.cancel': 'Cancel',
+  'dr4.pixels.kicker': 'How Gaia sees a star',
+  'dr4.pixels': 'The pixels behind every number',
+  'dr4.pixels.load': 'Load the raw pixels',
+  'dr4.pixels.hint':
+    'On each pass Gaia reads out a small window of pixels around the star on every CCD it crosses, and every number on this page is measured from windows like these. This loads the real ones for the pass you pick above: about 1 MB from ESA’s archive, 30–60 seconds.',
+  'dr4.pixels.loading': 'Fetching the raw pixels from ESA’s Gaia archive',
+  'dr4.pixels.none': 'ESA’s archive has no pixels for this star.',
+  'dr4.pixels.nopass': 'This pass has no pixel windows in the archive.',
+  'dr4.pixels.error': 'Could not reach the pixels just now.',
+  'dr4.pixels.sample.2d': 'A sample is 59 milliarcseconds along the scan and 177 across it.',
+  'dr4.pixels.sample.1d':
+    'A sample is 59 milliarcseconds along the scan; this star is faint, so Gaia sent 1-D windows, with one sample spanning the whole 2.1 arcseconds across the scan.',
+  'dr4.pixels.caption':
+    'The real samples Gaia recorded on the pass of {date}: the Sky Mapper window that first spots the star, then the windows of the nine CCDs of the astrometric field, which it crosses in turn. The star travels left to right through each window; each square is one sample, brighter for more electrons, each window stretched on its own brightest sample. {sample} Tap another pass above to see its pixels.',
   'dr4.live': 'These are your star’s own measurements from Gaia DR4.',
-  'dr4.notFound': 'Gaia DR4 has no epoch astrometry for this star, so here is a pre-release star of similar brightness.',
-  'dr4.error': 'Could not reach the Gaia DR4 data just now, so here is a pre-release star instead.',
-  'dr4.sample': 'Pre-release star',
-  'dr4.group.parallax': 'star',
-  'dr4.group.magnitude': 'star',
-  'dr4.group.qso': 'quasar',
-  'dr4.group.orbit': 'with a companion',
+  'dr4.notFound': 'Gaia DR4 has no epoch astrometry for this star.',
+  'dr4.error': 'Could not reach the Gaia DR4 data just now.',
   'dr4.timeline': 'Passes over the star, 2014–2020',
   'dr4.timeline.caption':
     'Each tick is one pass across Gaia’s focal plane, {n} in all; taller ticks used more CCDs. Tap one to follow it through the other figures.',
@@ -228,16 +245,39 @@ export const en = {
   'dr4.wobble': 'Its path across the sky',
   'dr4.wobble.caption':
     'Everything Gaia measured, nothing taken out: the star drifts across the sky (its proper motion) while tracing a loop each year, Earth’s orbit reflected in its position (its parallax). The bold line is the fitted path, with a dot every three months; each grey line is one pass. Gaia pins a star down only along its scan, so the star lies somewhere on that line.',
-  'dr4.wobble.qso':
-    'A quasar is billions of light-years away: no drift, no loop, only measurement noise around a fixed point. Gaia uses half a million of them to anchor its map of the sky.',
   'dr4.residuals': 'What the model leaves over',
   'dr4.residuals.single':
     'After fitting position, parallax and proper motion, the scatter is {rms} mas — what a single star should show.',
   'dr4.residuals.wobble':
     'After fitting position, parallax and proper motion, the star still strays {uwe}× more than its error bars allow: something unseen is probably pulling on it.',
-  'dr4.pixels': 'The pixels behind every number',
-  'dr4.pixels.caption':
-    'A schematic, not real data: Gaia does not keep pictures of the sky. On each pass it reads out a small window of pixels around the star on each of the {n} CCDs it crosses ({window}), and every number on this page is measured from windows like these. Gaia DR4 publishes the real ones, from {date}.',
+  'cert.epoch.record': 'Epoch record',
+  'cert.epoch.first.title': 'Very probably, you are the first person to look at Gaia’s raw measurements of this star.',
+  'cert.epoch.first.body':
+    'No paper has singled it out, and its {n} passes, 2014–2020, went public only on {date}. Each one is real: a position measured on every CCD, and the pixels it came from.',
+  'cert.epoch.known.title': 'Gaia’s raw measurements of {name}',
+  'cert.epoch.known.body':
+    'It has been studied (SIMBAD lists it in {papers}), but its individual passes went public only on {date}.',
+  'cert.epoch.unsure.title': 'Gaia’s raw measurements of this star',
+  'cert.epoch.unsure.body':
+    'They went public on {date}, and almost no one will have looked at them yet. The literature could not be checked just now.',
+  'cert.epoch.stat.passes': 'Passes',
+  'cert.epoch.stat.parallax': 'Parallax',
+  'cert.epoch.stat.pm': 'Proper motion',
+  'cert.epoch.stat.rms': 'Scatter after the fit',
+  'cert.epoch.cap.timeline': '{n} passes across Gaia’s focal plane, 2014–2020; taller ticks used more CCDs.',
+  'cert.epoch.cap.sel': 'Orange: the pass whose pixels are shown below.',
+  'cert.epoch.cap.path.zoomed':
+    'Left: the fitted path and every pass (grey lines, each fixing the star only along its scan). Right: the drift taken out, leaving the yearly loop, which is Earth’s orbit seen in the star’s position.',
+  'cert.epoch.cap.path.plain':
+    'The fitted path and every pass (grey lines, each fixing the star only along its scan). The yearly loop is Earth’s orbit seen in the star’s position.',
+  'cert.epoch.cap.residuals': 'What the five-parameter fit leaves over, pass by pass: {rms} mas.',
+  'cert.epoch.cap.pixels':
+    'The real samples of the pass of {date}: the Sky Mapper window, then the astrometric CCDs, as Gaia sent them down. {sample}',
+  'cert.epoch.offer':
+    'Add a second page with this star’s own Gaia DR4 measurements: every pass, its path across the sky and the real pixels. ESA’s archive needs about 30–60 seconds.',
+  'cert.epoch.add': 'Add the epoch page',
+  'cert.epoch.include': 'Include the epoch page',
+  'cert.page': 'Page {n}',
   'cert.record': 'Observation record',
   'cert.firstLook.body':
     'Not in SIMBAD, the database of objects studied individually in the astronomical literature, when checked on {date}.',
@@ -251,7 +291,6 @@ export const en = {
     'This star drifts so far that its yearly loop is lost in the line, so panel b takes the drift out: what is left is the loop alone, Earth’s orbit traced in the star’s position.',
   'dr4.wobble.full': '2014–2020',
   'dr4.wobble.year': 'Drift taken out: the yearly loop',
-  'dr4.pixels.kicker': 'How Gaia sees a star',
   'chart.north': 'N',
   'chart.east': 'E',
   'card.where.ground':
@@ -277,9 +316,9 @@ export const en = {
   'find.when.zone': 'Date and time where you are now.',
   'find.go': 'Take me to it',
   'find.looking': 'Looking it up…',
-  'find.none.id': 'No Gaia DR3 star has this ID.',
+  'find.none.id': 'No Gaia {release} star has this ID.',
   'find.none.name':
-    'No Gaia DR3 star has these words. Only 1.8 billion of the 9.2 quintillion possible sentences belong to a star, so copy them exactly.',
+    'No Gaia {release} star has these words. Only about 2 billion of the 9.2 quintillion possible sentences belong to a star, so copy them exactly.',
   'action.copy.name': 'Copy words',
   'action.copied.name': 'Words copied',
   'action.copy.id': 'Copy ID',
@@ -297,7 +336,7 @@ export const en = {
   'name.how.p5':
     'And it works backwards: type or paste the words, in any of the three languages, into “Find a star by its Gaia number”, and they turn back into the number — and the number back into the star.',
   'name.how.p6':
-    'There are 9.2 quintillion possible sentences and only 1.8 billion stars in Gaia DR3, so almost every sentence belongs to no star at all. Copy the words exactly. They are this site’s own encoding of the number, not a name: only the International Astronomical Union names stars, and star names cannot be bought.',
+    'There are 9.2 quintillion possible sentences and only about 2 billion stars in Gaia {release}, so almost every sentence belongs to no star at all. Copy the words exactly. They are this site’s own encoding of the number, not a name: only the International Astronomical Union names stars, and star names cannot be bought.',
   'name.slot.count': 'How many',
   'name.slot.creature': 'Who',
   'name.slot.trait': 'What they are like',
@@ -330,7 +369,7 @@ export const en = {
   'point.a.gaia.1':
     'A European Space Agency spacecraft that spent more than ten years 1.5 million km from Earth, slowly spinning and sweeping the whole sky, again and again. Its one job: measure where stars are, extremely precisely. Precisely as in “the width of a human hair, seen from 1,000 km away”.',
   'point.a.gaia.2':
-    'Watching each star wobble a tiny bit as Earth goes round the Sun gives its distance. Do that for 1.8 billion stars and you get the best 3-D map of our Galaxy ever made. Still only about 1% of the Milky Way, mind you.',
+    'Watching each star wobble a tiny bit as Earth goes round the Sun gives its distance. Do that for 2 billion stars and you get the best 3-D map of our Galaxy ever made. Still only about 1% of the Milky Way, mind you.',
   'point.q.crowded': 'How crowded is the sky, really?',
   'point.a.crowded.1':
     'Find the Big Dipper: the saucepan of seven bright stars in the northern sky. Now look inside its bowl, between the four corner stars. Under a perfectly dark sky you might spot {eye} faint stars in there; from a city, basically none. It looks empty.',
@@ -346,7 +385,7 @@ export const en = {
   'point.dipper.count': '{n} stars in the bowl · each dot is {per} stars',
   'point.q.lonely': 'Why “no one has ever looked at it” is kind of wild',
   'point.a.lonely.1':
-    'SIMBAD is the database where astronomers record every object that has been studied in a paper: stars, galaxies, nebulae, the lot. It holds roughly 20 million objects. Gaia has measured 1.8 billion stars. Do the maths: even if every SIMBAD entry were a Gaia star, about 99 of every 100 would still be unknown to the literature.',
+    'SIMBAD is the database where astronomers record every object that has been studied in a paper: stars, galaxies, nebulae, the lot. It holds roughly 20 million objects. Gaia has measured 2 billion stars. Do the maths: even if every SIMBAD entry were a Gaia star, about 99 of every 100 would still be unknown to the literature.',
   'point.a.lonely.2':
     'So those stars exist as a row in a table and a dot in someone’s plot of a million dots. Each one is a sun, maybe with planets, and nobody has ever looked at it on its own. Most of the sky is like that. The famous stars are the exception.',
   'point.a.lonely.3':
@@ -372,7 +411,7 @@ export const en = {
   'depth.advanced': 'Advanced: how faint',
   'stage.zenith.pending': 'Working out your zenith…',
   'stage.zenith': 'Zenith found: {pos}',
-  'stage.catalogue': 'Searching Gaia’s 1.8 billion stars around it…',
+  'stage.catalogue': 'Searching Gaia’s 2 billion stars around it…',
   'stage.literature': 'Checking the astronomical literature',
   'stage.slow': 'The catalogue servers are slow right now. Still searching.',
   'key.what': 'What it is',
@@ -380,10 +419,6 @@ export const en = {
   'kind.unknown': 'A star',
   'detail.kicker': 'In detail',
   'detail.title': 'What Gaia measured',
-  'dr4.example': 'Example star',
-  'dr4.sample.more': 'Other stars from the pre-release',
-  'dr4.pixels.caption.live':
-    'A schematic: Gaia does not keep pictures of the sky. On each pass it read out a small window of pixels around your star on each of the {n} CCDs it crossed ({window}), and every number above was measured from windows like these. The real ones are in Gaia DR4, published {date}.',
   'footer.by': 'Made by Marcel Bernet',
   'footer.credit': 'Data: ESA/Gaia/DPAC · CDS · OSM. Independent; not affiliated with ESA.',
   method: 'Method & limitations',
@@ -393,7 +428,7 @@ export const en = {
     'Computed in the browser with astronomy-engine, including precession, nutation and aberration, and checked against astropy to about 5″. The zenith moves about 15′ across the sky every minute, so the star above a place changes roughly once a minute.',
   'method.catalogue': 'The stars',
   'method.catalogue.body':
-    'Gaia DR3, queried live from CDS VizieR (I/355/gaiadr3), with GAVO’s TAP service as a fallback. The default search takes every source within 400″ of the zenith. Naked-eye stars (G < 6) ship with the site.',
+    'Gaia DR4 (ESA, released 2 December 2026), queried live from ESA’s TAP service (gaiadr4.gaia_source) through this site’s gateway, since the archive sends no CORS headers. The default search takes every source within 400″ of the zenith. Naked-eye stars (G < 6) ship with the site, built from Gaia DR3. A build without the gateway uses Gaia DR3 from CDS VizieR (I/355/gaiadr3), with GAVO’s TAP service as a fallback.',
   'method.star': 'Your star',
   'method.star.body':
     'The source nearest the zenith whose parallax is measured to 20% or better and which has a BP−RP colour. Distances are 1/parallax with a first-order uncertainty; no parallax zero-point correction or distance prior is applied, so they are indicative.',
@@ -402,10 +437,10 @@ export const en = {
     'From the star’s position relative to a main-sequence ridge (Pecaut & Mamajek) on the colour–absolute-magnitude diagram, without an extinction correction, and checked against 40 stars of known spectral type. Main-sequence stars are then named by temperature (Gaia’s GSP-Phot value, else one estimated from the colour), the same temperature behind the spectral type in the table. A label for the public, not a spectral classification.',
   'method.literature': 'The literature check',
   'method.literature.body':
-    'SIMBAD (CDS) is queried live for the identifier “Gaia DR3 <id>”. Not being in SIMBAD means no paper indexed there has singled out this source. Gaia, like every large survey, processes its stars automatically, and survey-wide studies treat them statistically; a person looks at one source when something about it stands out, and that is what lands it in a paper. So for a star no paper has singled out, the site says the visitor is almost certainly the first person to look at it on its own when it is fainter than G = 17, where most of Gaia’s stars are, and very likely when it is brighter, since bright stars get glanced at (in finder charts, on observing runs) without anything being published.',
+    'SIMBAD (CDS) is queried live (through the gateway) for the star’s Gaia DR3 and DR4 identifiers; when they differ, the DR3 one comes from DR4’s own cross-match table. Not being in SIMBAD means no paper indexed there has singled out this source. Gaia, like every large survey, processes its stars automatically, and survey-wide studies treat them statistically; a person looks at one source when something about it stands out, and that is what lands it in a paper. So for a star no paper has singled out, the site says the visitor is almost certainly the first person to look at it on its own when it is fainter than G = 17, where most of Gaia’s stars are, and very likely when it is brighter, since bright stars get glanced at (in finder charts, on observing runs) without anything being published.',
   'method.dr4': 'Gaia DR4',
   'method.dr4.body':
-    'Until Gaia DR4 is out (2 December 2026), its section shows a real star from ESA’s June 2026 pre-release of similar brightness, labelled and drawn in white. The pixel figure is always a schematic of Gaia’s readout windows. The path across the sky is a five-parameter fit (position, parallax, proper motion) to the epoch astrometry, computed in the browser.',
+    'Each star’s section shows its own epoch astrometry from Gaia DR4, fetched from ESA’s archive when you ask for it, and nothing else: no example stars, no stand-ins. If the archive cannot be reached, or has none for the star, the section says so. The path across the sky is a five-parameter fit (position, parallax, proper motion) to the epoch astrometry, computed in the browser.',
   'method.names': 'The words',
   'method.names.body':
     'The sentence is a reversible encoding of the 63-bit Gaia source_id, made by this site so a star’s number is easier to remember. It is not a name: only the International Astronomical Union names stars, and star names cannot be bought.',
@@ -439,7 +474,7 @@ export const en = {
   'name.how.mix.note':
     'All modulo 2⁶³, so the number stays 63 bits long, and every step can be undone. C₁ and C₂ are written out in the recipe below.',
   'name.how.try':
-    'Type any Gaia number, or tap a square to flip one bit, and watch everything below follow. Flip a single bit and about half of the scrambled bits change: that is why neighbouring stars get unrelated words. Any 63-bit number has words; only 1.8 billion of them are stars.',
+    'Type any Gaia number, or tap a square to flip one bit, and watch everything below follow. Flip a single bit and about half of the scrambled bits change: that is why neighbouring stars get unrelated words. Any 63-bit number has words; only about 2 billion of them are stars.',
   'name.how.reset': 'Back to this star',
   'name.how.changed': '{n} of 63 bits changed',
   'name.how.bit': 'Bit',

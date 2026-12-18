@@ -29,7 +29,11 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm test
+      # The gateway's URL (repo Settings → Secrets and variables → Actions → Variables).
+      # Not a secret: it is compiled into the public site. Unset = Gaia DR3 from the public services.
       - run: npm run build
+        env:
+          VITE_API_BASE: ${{ vars.VITE_API_BASE }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

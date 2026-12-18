@@ -1,6 +1,7 @@
-/** The DR4 section's figures: pixels, passes, the path across the sky, and residuals. */
+/** The DR4 section's figures: passes, the raw pixels, the path across the sky, and residuals. */
 import { CREAM, SIGNAL, MONO, PLOT_FAINT, PLOT_MUTED, PLOT_RULE } from './theme';
 import { parallaxDisplacement, predictAl, type EpochAstrometry, type Fit, type TransitPoint } from '../dr4/epoch';
+import type { PixelTransit, PixelWindow } from '../dr4/pixels';
 
 type Ctx = CanvasRenderingContext2D;
 
@@ -330,97 +331,76 @@ export function drawResiduals(
   });
 }
 
-/** Window geometry for a transit's window class; the pixel values themselves are a schematic. */
-export const WINDOWS: Record<number, { al: number; ac: number; label: string }> = {
-  0: { al: 18, ac: 12, label: '18 × 12 px, 2-D' },
-  1: { al: 18, ac: 12, label: '18 × 12 px, 2-D' },
-  2: { al: 18, ac: 1, label: '18 × 1 px, 1-D' },
-  3: { al: 12, ac: 1, label: '12 × 1 px, 1-D' },
-};
+// ---- The raw pixels of one pass ---------------------------------------------------------
 
-/** Canvas height that suits drawPixels for this window class. */
-export const pixelsHeight = (gClass: number) => ((WINDOWS[gClass] ?? WINDOWS[3]).ac > 1 ? 250 : 192);
+const PIX_PAD = 10;
+const PIX_GAP = 8;
+/** A 2-D AF window is 18 samples of 58.93 mas along the scan. */
+const AF_SPAN_MAS = 18 * 58.93;
+const PIX_LABEL = 16;
+const PIX_SM_ROW = [0, 1];
+const PIX_AF_ROW = [2, 3, 4, 5, 6, 7, 8, 9];
+
+/** Milliarcseconds of sky along / across the scan that a window covers. */
+const spanAl = (w: PixelWindow) => w.nAl * w.sizeAl;
+const spanAc = (w: PixelWindow) => w.nAc * w.sizeAc;
+
+/** Pixels per milliarcsecond: the eight AF windows of the second row fill the width. */
+function pixelScale(w: number) {
+  return (w - 2 * PIX_PAD - (PIX_AF_ROW.length - 1) * PIX_GAP) / (PIX_AF_ROW.length * AF_SPAN_MAS);
+}
+
+const rowHeight = (pass: PixelTransit, ccds: number[], k: number) =>
+  Math.max(0, ...pass.windows.filter(x => ccds.includes(x.ccd)).map(x => spanAc(x) * k)) + PIX_LABEL;
+
+/** Canvas height that fits both rows of windows at true proportions. */
+export function pixelsHeight(pass: PixelTransit, w: number) {
+  const k = pixelScale(w);
+  return Math.ceil(2 * PIX_PAD + rowHeight(pass, PIX_SM_ROW, k) + PIX_GAP + rowHeight(pass, PIX_AF_ROW, k));
+}
 
 /**
- * The star as Gaia recorded it on one passage: the window read out on each
- * CCD it crossed, one enlarged above and all of them, in order, below.
- * The light in each pixel is a smooth made-up profile, not data.
+ * The samples Gaia sent down on one pass: the Sky Mapper window and the nine
+ * astrometric-field windows, drawn at true proportions (the star travels left
+ * to right). Brightness is an asinh stretch of the electrons in each sample,
+ * set on each window's own brightest sample.
  */
-export function drawPixels(ctx: Ctx, w: number, h: number, gClass: number, nCcd: number, accent: string = SIGNAL) {
-  const win = WINDOWS[gClass] ?? WINDOWS[3];
-  const twoD = win.ac > 1;
-  const sigmaAl = win.al / 9;
-  const sigmaAc = Math.max(win.ac / 7, 0.5);
-  const light = (i: number, j: number) => {
-    const a = Math.exp(-(((i + 0.5 - win.al / 2) / sigmaAl) ** 2) / 2);
-    const b = twoD ? Math.exp(-(((j + 0.5 - win.ac / 2) / sigmaAc) ** 2) / 2) : 1;
-    return a * b;
-  };
-  // Dark → warm white, like a stretched CCD frame.
-  const shade = (v: number) => {
-    const t = Math.min(1, Math.max(0, v)) ** 0.7;
-    const r = Math.round(14 + 241 * t);
-    const g = Math.round(15 + 221 * t ** 1.1);
-    const b = Math.round(18 + 182 * t ** 1.5);
-    return `rgb(${r},${g},${b})`;
-  };
-  const cells = (ox: number, oy: number, cw: number, ch: number, gap: number) => {
-    for (let i = 0; i < win.al; i++) {
-      for (let j = 0; j < win.ac; j++) {
-        ctx.fillStyle = shade(0.03 + 0.97 * light(i, j));
-        ctx.fillRect(ox + i * cw + gap / 2, oy + j * ch + gap / 2, cw - gap, ch - gap);
+export function drawPixels(ctx: Ctx, w: number, h: number, pass: PixelTransit) {
+  ctx.fillStyle = '#0b0c0e';
+  ctx.fillRect(0, 0, w, h);
+  const k = pixelScale(w);
+  const rowTop = [PIX_PAD, PIX_PAD + rowHeight(pass, PIX_SM_ROW, k) + PIX_GAP];
+
+  const drawWindow = (win: PixelWindow, x: number, top: number) => {
+    const cw = win.sizeAl * k;
+    const ch = win.sizeAc * k;
+    let hi = 1;
+    for (const v of win.samples) if (v > hi) hi = v;
+    const soft = hi / 20;
+    const norm = Math.asinh(hi / soft);
+    for (let i = 0; i < win.nAl; i++) {
+      for (let j = 0; j < win.nAc; j++) {
+        const v = Math.max(0, win.samples[i * win.nAc + j]);
+        const t = Math.asinh(v / soft) / norm;
+        ctx.fillStyle = `rgb(${Math.round(11 + 222 * t)},${Math.round(12 + 219 * t)},${Math.round(14 + 212 * t)})`;
+        const x0 = Math.round(x + i * cw);
+        const y0 = Math.round(top + j * ch);
+        ctx.fillRect(x0, y0, Math.round(x + (i + 1) * cw) - x0, Math.round(top + (j + 1) * ch) - y0);
       }
     }
+    ctx.strokeStyle = PLOT_RULE;
+    ctx.strokeRect(Math.round(x) + 0.5, Math.round(top) + 0.5, Math.round(cw * win.nAl), Math.round(ch * win.nAc));
+    axisText(ctx, win.ccd === 0 ? 'SM' : `AF${win.ccd}`, x + (cw * win.nAl) / 2, top + ch * win.nAc + 11);
   };
 
-  // Enlarged window.
-  const bigH = twoD ? 150 : 46;
-  const cell = twoD ? Math.min((w - 60) / win.al, bigH / win.ac) : Math.min((w - 60) / win.al, 26);
-  const gw = cell * win.al;
-  const gh = twoD ? cell * win.ac : bigH;
-  const ox = (w - gw) / 2;
-  const profileH = twoD ? 0 : 40;
-  const oy = 14 + profileH;
-  if (!twoD) {
-    // The light profile along the scan, as a line over the strip.
-    ctx.strokeStyle = accent;
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    for (let k = 0; k <= 120; k++) {
-      const i = (k / 120) * win.al - 0.5;
-      const v = Math.exp(-(((i + 0.5 - win.al / 2) / sigmaAl) ** 2) / 2);
-      const x = ox + (k / 120) * gw;
-      const y = oy - 6 - v * (profileH - 8);
-      if (k === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
+  // Row 1: the Sky Mapper, then AF1. Row 2: AF2–AF9, one slot each (a missed CCD leaves its slot empty).
+  const slot = spanAl({ nAl: 18, sizeAl: 58.93 } as PixelWindow) * k + PIX_GAP;
+  let x = PIX_PAD;
+  for (const win of pass.windows.filter(x => PIX_SM_ROW.includes(x.ccd))) {
+    drawWindow(win, x, rowTop[0]);
+    x += spanAl(win) * k + PIX_GAP;
   }
-  cells(ox, oy, cell, twoD ? cell : gh, twoD ? 1 : 2);
-  ctx.strokeStyle = 'rgba(232, 201, 143, 0.55)';
-  ctx.lineWidth = 1;
-  ctx.strokeRect(ox - 3.5, oy - 3.5, gw + 7, gh + 7);
-  axisText(ctx, 'along scan →', ox + gw, oy + gh + 14, 'right');
-  axisText(ctx, `${win.al} px`, ox, oy + gh + 14, 'left');
-
-  // Every CCD on the passage, in the order the star crossed them.
-  const n = Math.max(1, Math.min(nCcd, 12));
-  const top = oy + gh + 34;
-  const rowH = h - top - 16;
-  const tw = Math.min(28, (w - 40) / n - 4);
-  const th = twoD ? Math.min(rowH, ((tw * win.ac) / win.al) * 1.6) : Math.min(rowH, 30);
-  const total = n * tw + (n - 1) * 4;
-  const sx = (w - total) / 2;
-  for (let k = 0; k < n; k++) {
-    const x = sx + k * (tw + 4);
-    const cw = tw / win.al;
-    const ch = twoD ? th / win.ac : th;
-    for (let i = 0; i < win.al; i++) {
-      for (let j = 0; j < win.ac; j++) {
-        ctx.fillStyle = shade(0.03 + 0.97 * light(i, j));
-        ctx.fillRect(x + i * cw, top + j * ch, cw + 0.3, ch + 0.3);
-      }
-    }
-    axisText(ctx, String(k + 1), x + tw / 2, top + th + 9);
+  for (const win of pass.windows.filter(x => PIX_AF_ROW.includes(x.ccd))) {
+    drawWindow(win, PIX_PAD + (win.ccd - 2) * slot, rowTop[1]);
   }
 }

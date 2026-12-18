@@ -1,3 +1,4 @@
+import { RELEASE } from '../config';
 import type { Result } from '../types';
 import { useEffect, useRef } from 'react';
 import { drawStar, magnitudeScale, STAR_RADII, starExtent } from '../draw/mapStars';
@@ -47,7 +48,9 @@ export default function Readout({ result }: { result: Result }) {
       <span>
         <b>{t('readout.zenith')}</b> {formatRa(zenith.ra)} {formatDec(zenith.dec)}
       </span>
-      <span>{t('readout.sources', { n: new Intl.NumberFormat(lang).format(result.stars.length) })} · Gaia DR3</span>
+      <span>
+        {t('readout.sources', { n: new Intl.NumberFormat(lang).format(result.stars.length) })} · Gaia {RELEASE}
+      </span>
       <MagnitudeKey faintest={scale.faintest} brightest={scale.brightest} lang={lang} />
     </div>
   );

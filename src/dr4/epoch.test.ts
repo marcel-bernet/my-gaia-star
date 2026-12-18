@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import previewJson from '../../public/dr4-preview.json';
+import previewJson from './fixtures/dr4-preview.json';
 import votable from './fixtures/one-source.vot?raw';
+import liveVotable from './fixtures/dr4-live-per-source.vot?raw';
 import {
   calendarYear,
   fitFiveParameters,
@@ -10,6 +11,7 @@ import {
   transitPoints,
   type PreviewSource,
 } from './epoch';
+import { FULL_PATH, pathExtent } from '../draw/dr4';
 
 const preview = previewJson as unknown as { sources: PreviewSource[] };
 const byName = (id: string) => fromPreview(preview.sources.find(s => s.id === id)!);
@@ -76,5 +78,29 @@ describe('VOTable parser', () => {
     expect(a.used).toBe(b.used);
     expect(calendarYear(a.t)).toBeCloseTo(calendarYear(b.t), 6);
     expect(fitFiveParameters(fromVot)!.parallax).toBeCloseTo(fitFiveParameters(fromJson)!.parallax, 2);
+  });
+});
+
+describe('DR4 DataLink answer for one star (December 2026)', () => {
+  // A real answer from ESA's archive: source_id, ra0 and dec0 are table PARAMs, not columns.
+  it('reads the reference position from the table parameters', () => {
+    const [ea] = fromVotable(liveVotable);
+    expect(ea.sourceId).toBe('5188146598932119680');
+    expect(ea.ra0).toBeCloseTo(44.9769, 3);
+    expect(ea.dec0).toBeCloseTo(-0.0283, 3);
+    expect(ea.transits.length).toBeGreaterThan(50);
+  });
+
+  it('fits it, and the sky path has a finite extent to draw', () => {
+    const ea = fromVotable(liveVotable)[0];
+    const fit = fitFiveParameters(ea)!;
+    expect(fit.parallax).toBeGreaterThan(1.6); // 1.70 mas in the DR4 catalogue
+    expect(fit.parallax).toBeLessThan(1.8);
+    const ext = pathExtent(ea, fit, transitPoints(ea), FULL_PATH);
+    expect(ext.every(Number.isFinite)).toBe(true);
+  });
+
+  it('refuses a table with no reference position instead of drawing nothing', () => {
+    expect(() => fromVotable(liveVotable.replace(/name="ra0"/, 'name="x"'))).toThrow(/ra0/);
   });
 });

@@ -9,6 +9,7 @@
  * sheet in black ink, mono headings, the drawings as dark plates framed in
  * ink, and orange only for the star itself.
  */
+import { RELEASE } from '../config';
 import { dr4IsOut } from '../dr4/source';
 import { firstLookTier, starFacts } from '../facts';
 import { formatLongDate, twoSigFigs } from '../format';
@@ -55,12 +56,12 @@ export interface CertificateInput {
 // A4 at 200 dpi.
 export const PAGE_W = 1654;
 export const PAGE_H = 2339;
-type Ctx = CanvasRenderingContext2D;
+export type Ctx = CanvasRenderingContext2D;
 
-const M = 130;
-const W = PAGE_W - 2 * M;
+export const M = 130;
+export const W = PAGE_W - 2 * M;
 
-async function fontsReady() {
+export async function fontsReady() {
   await Promise.all([
     document.fonts.load(`400 30px ${SANS}`),
     document.fonts.load(`italic 400 30px ${SANS}`),
@@ -71,7 +72,7 @@ async function fontsReady() {
   ]);
 }
 
-function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
+export function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
   const lines: string[] = [];
   let line = '';
   for (const word of text.split(/\s+/)) {
@@ -105,7 +106,7 @@ function spaced(
   return width;
 }
 
-function kicker(
+export function kicker(
   ctx: CanvasRenderingContext2D,
   text: string,
   x: number,
@@ -119,7 +120,7 @@ function kicker(
 }
 
 /** "Fig. 2  Where to look — Lyra" */
-function figTitle(
+export function figTitle(
   ctx: CanvasRenderingContext2D,
   n: number,
   title: string,
@@ -139,17 +140,18 @@ function figTitle(
   ctx.fillText(title, x + lw + 14, y);
 }
 
-function caption(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, width: number, lines = 3) {
+/** Draws up to `lines` lines of caption; returns how many it used. */
+export function caption(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, width: number, lines = 3) {
   ctx.font = `400 21px ${SANS}`;
   ctx.fillStyle = INK_2;
   ctx.textAlign = 'left';
-  wrap(ctx, text, width)
-    .slice(0, lines)
-    .forEach((l, k) => ctx.fillText(l, x, y + k * 29));
+  const used = wrap(ctx, text, width).slice(0, lines);
+  used.forEach((l, k) => ctx.fillText(l, x, y + k * 29));
+  return used.length;
 }
 
 /** A hairline between rows; `heavy` for the rules that open and close the page. */
-function rule(ctx: CanvasRenderingContext2D, y: number, x = M, w = W, heavy = false) {
+export function rule(ctx: CanvasRenderingContext2D, y: number, x = M, w = W, heavy = false) {
   ctx.fillStyle = heavy ? INK : INK_RULE;
   ctx.fillRect(x, Math.round(y), w, heavy ? 2.5 : 1.5);
 }
@@ -158,7 +160,7 @@ function rule(ctx: CanvasRenderingContext2D, y: number, x = M, w = W, heavy = fa
  * A dark plate framed in ink, with `draw` kept inside it: glows and labels
  * that run past the edge would otherwise smudge the white sheet.
  */
-async function plate(ctx: Ctx, x: number, y: number, w: number, h: number, draw: () => void | Promise<void>) {
+export async function plate(ctx: Ctx, x: number, y: number, w: number, h: number, draw: () => void | Promise<void>) {
   ctx.fillStyle = PLATE;
   ctx.fillRect(x, y, w, h);
   ctx.save();
@@ -233,7 +235,7 @@ function drawHeader(ctx: Ctx, { title, dedication, subtitle, star, made, t, lang
   y += 44;
   ctx.font = `400 24px ${MONO}`;
   ctx.fillStyle = INK;
-  ctx.fillText(`Gaia DR3 ${star.id}`, M, y);
+  ctx.fillText(`Gaia ${RELEASE} ${star.id}`, M, y);
   // Its name, made from that number (src/names).
   ctx.font = `italic 500 30px ${SANS}`;
   ctx.fillStyle = SIGNAL_INK;
@@ -421,7 +423,7 @@ function drawDr4(ctx: Ctx, { dr4, dr4Date, made, t, lang }: CertificateInput, to
   }
 }
 
-function drawFooter(ctx: Ctx, { t }: CertificateInput, footerY: number) {
+export function drawFooter(ctx: Ctx, { t }: { t: T }, footerY: number) {
   rule(ctx, footerY - 40, M, W, true);
   ctx.font = `400 17px ${MONO}`;
   ctx.fillStyle = INK_3;

@@ -1119,6 +1119,39 @@ textarea {
   color: var(--text);
 }
 
+.dr4-load {
+  margin-top: 14px;
+  max-width: 420px;
+}
+
+.dr4-load .primary {
+  width: 100%;
+}
+
+.fetch-progress .bar {
+  height: 6px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.fetch-progress .bar span {
+  display: block;
+  height: 100%;
+  background: var(--star);
+  transition: width 0.3s linear;
+}
+
+.fetch-progress .hint {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  margin: 8px 0 0;
+}
+
+.fetch-progress .link {
+  margin-left: auto;
+}
+
 .sample {
   padding-top: 16px;
   border-top: 1px solid var(--rule);
@@ -1284,6 +1317,42 @@ textarea {
   color: var(--text);
   letter-spacing: 0.1em;
   text-transform: uppercase;
+}
+
+.cert-view {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cert-pages {
+  display: flex;
+  gap: 8px;
+}
+
+.cert-pages [aria-selected='true'] {
+  background: var(--text);
+  color: var(--bg);
+}
+
+.cert-epoch {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cert-epoch .check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 400 14px/1.4 var(--sans);
+}
+
+.cert-epoch .check input {
+  flex: none;
+  width: auto;
+  margin: 0;
 }
 
 .cert-preview {

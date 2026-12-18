@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VOTABLE version="1.4" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3" xmlns:spec="http://www.ivoa.net/xml/SpectrumModel/v1.01">
+<RESOURCE type="results" utype="spec:Spectrum">
+<TIMESYS ID="time_frame" refposition="BARYCENTER" timeorigin="2455197.5" timescale="TCB"/>
+<TABLE>
+<PARAM arraysize="49" datatype="char" name="citation" ucd="meta.bib" value="https://www.cosmos.esa.int/web/gaia-users/credits">
+<DESCRIPTION>How to cite and acknowledge Gaia:</DESCRIPTION>
+</PARAM>
+<PARAM arraysize="8" datatype="char" name="release" ucd="meta.version" value="Gaia DR4">
+<DESCRIPTION>Gaia Data Release</DESCRIPTION>
+</PARAM>
+<PARAM arraysize="49" datatype="char" name="help" ucd="meta.ref.url" value="https://www.cosmos.esa.int/web/gaia-users/archive">
+<DESCRIPTION>Tutorials, documentation, and help:</DESCRIPTION>
+</PARAM>
+<PARAM arraysize="54" datatype="char" name="issues" ucd="meta.ref.url" value="https://www.cosmos.esa.int/web/gaia-users/known-issues">
+<DESCRIPTION>Known issues in the data:</DESCRIPTION>
+</PARAM>
+<PARAM arraysize="47" datatype="char" name="data" ucd="meta.ref.url" value="https://www.cosmos.esa.int/web/gaia/data-access">
+<DESCRIPTION>Gaia data:</DESCRIPTION>
+</PARAM>
+<PARAM arraysize="56" datatype="char" name="terms" ucd="meta.ref.url" value="https://www.cosmos.esa.int/web/esdc/terms-and-conditions">
+<DESCRIPTION>Terms and conditions for use of Gaia data:</DESCRIPTION>
+</PARAM>
+<PARAM arraysize="35" datatype="char" name="home" ucd="meta.ref.url" value="https://www.cosmos.esa.int/web/gaia">
+<DESCRIPTION>Gaia mission home:</DESCRIPTION>
+</PARAM>
+<PARAM arraysize="13" datatype="char" name="publisher" ucd="meta.id;meta.curation" value="ESA/Gaia/DPAC">
+<DESCRIPTION>Dataset publisher</DESCRIPTION>
+</PARAM>
+<PARAM arraysize="18" datatype="char" name="creator" ucd="meta.ref" value="Gaia Collaboration">
+<DESCRIPTION>Dataset creator</DESCRIPTION>
+</PARAM>
+<PARAM datatype="long" name="solution_id" ucd="meta.version" value="24020608545901">
+<DESCRIPTION>Solution Identifier</DESCRIPTION>
+</PARAM>
+<PARAM datatype="long" name="source_id" ucd="meta.id;meta.main" value="144040081984729856">
+<DESCRIPTION>Unique source identifier (unique within a particular Data Release)</DESCRIPTION>
+</PARAM>
+<PARAM datatype="double" name="ra0" ucd="pos.eq.ra;meta.main" unit="deg" value="45.44597100633262">
+<DESCRIPTION>Right ascension of reference point</DESCRIPTION>
+</PARAM>
+<PARAM datatype="double" name="dec0" ucd="pos.eq.dec;meta.main" unit="deg" value="41.26710667740427">
+<DESCRIPTION>Declination of reference point</DESCRIPTION>
+</PARAM>
+<FIELD datatype="long" name="transit_id" ucd="meta.id.assoc">
+<DESCRIPTION>Transit Identifier</DESCRIPTION>
+</FIELD>
+<FIELD datatype="short" name="ccd_row" ucd="instr.tel;instr.det">
+<DESCRIPTION>CCD Row</DESCRIPTION>
+</FIELD>
+<FIELD datatype="short" name="res_ref_time" ref="time_frame" ucd="time.epoch;arith.diff" unit="50ns">
+<DESCRIPTION>Residual (high-resolution) reference time</DESCRIPTION>
+</FIELD>
+<FIELD datatype="short" name="object_type" ucd="meta.code.class">
+<DESCRIPTION>Object type</DESCRIPTION>
+</FIELD>
+<FIELD datatype="short" name="g_class" ucd="obs.param">
+<DESCRIPTION>Window class used in SM, AF and XP</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="short" name="af19_centring" ucd="meta.code.status">
+<DESCRIPTION>Centring information for AF1-9</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="short" name="shape_af" ucd="instr.tel;instr.det">
+<DESCRIPTION>Shape (truncation) information for AF2-9 windows</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="short" name="aocs_update" ucd="meta.code">
+<DESCRIPTION>Information on AOCS updates occurred in SM + AF1-9</DESCRIPTION>
+</FIELD>
+<FIELD datatype="short" name="transit_acq_flags" ucd="meta.code.qual">
+<DESCRIPTION>Transit-level information on the on-board acquisition</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="short" name="ccd_acq_flags" ucd="meta.code.qual">
+<DESCRIPTION>CCD-level information on the on-board acquisition</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="short" name="gates" ucd="obs.param">
+<DESCRIPTION>Gate information for all CCDs</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="short" name="al_win_coord" ucd="time.crossing" unit="0.9828e-3s">
+<DESCRIPTION>Along Scan Coordinate of transmitted SM and AF windows wrt ref</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="short" name="ac_win_coord" ucd="pos.frame;instr.det" unit="pixel">
+<DESCRIPTION>AC coordinate of the transmitted SM and AF windows</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="60" datatype="float" name="sm_samples" ucd="phot.count" unit="''electron''">
+<DESCRIPTION>De-biased sample values from the sky mapper</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="156" datatype="float" name="af19_samples" ucd="phot.count" unit="''electron''">
+<DESCRIPTION>De-biased sample values from the Astrometric Field (AF1-AF9)</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="float" name="background" ucd="instr.background" unit="'electron'.s**-1.pixel**-1">
+<DESCRIPTION>Mean background derived by IPD for these SM and AF windows</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="float" name="background_err" ucd="stat.error;instr.background" unit="'electron'.s**-1.pixel**-1">
+<DESCRIPTION>Background formal error at the centre of these SM and AF windows</DESCRIPTION>
+</FIELD>
+<FIELD datatype="short" name="transit_proc_flags" ucd="meta.code.qual">
+<DESCRIPTION>Transit-level information on the processing results</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="short" name="ccd_proc_flags" ucd="meta.code.qual">
+<DESCRIPTION>CCD-level information on the processing results</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="int" name="ccd_proc_geom" ucd="meta.code.qual">
+<DESCRIPTION>CCD-level information on the processing geometry used</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="double" name="scan_pos_angle" ucd="pos.posAng" unit="deg">
+<DESCRIPTION>Position angle of the scan</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="parallax_factor_al" ucd="obs.param">
+<DESCRIPTION>Parallax factor AL</DESCRIPTION>
+</FIELD>
+<FIELD datatype="float" name="parallax_factor_ac" ucd="obs.param">
+<DESCRIPTION>Parallax factor AC</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="short" name="n_samp_al" ucd="meta.number">
+<DESCRIPTION>Number of samples AL</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="short" name="n_samp_ac" ucd="meta.number">
+<DESCRIPTION>Number of samples AC</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="float" name="sample_pos_al" ucd="pos" unit="mas">
+<DESCRIPTION>Local plane coord. of samples (0, 0) AL</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="float" name="sample_pos_ac" ucd="pos" unit="mas">
+<DESCRIPTION>Local plane coord. of samples (0, 0) AC</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="float" name="sample_size_al" ucd="instr.scale" unit="mas">
+<DESCRIPTION>Sample sizes AL</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="float" name="sample_size_ac" ucd="instr.scale" unit="mas">
+<DESCRIPTION>Sample sizes AC</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="float" name="shear_term_al" ucd="instr.param" unit="mas">
+<DESCRIPTION>Shear terms AL</DESCRIPTION>
+</FIELD>
+<FIELD arraysize="*" datatype="float" name="shear_term_ac" ucd="instr.param" unit="mas">
+<DESCRIPTION>Shear terms AC</DESCRIPTION>
+</FIELD>
+<DATA>
+<BINARY2>
+<STREAM encoding='base64'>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</STREAM>
+</BINARY2>
+</DATA>
+</TABLE>
+</RESOURCE>
+</VOTABLE>

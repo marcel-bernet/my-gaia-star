@@ -8,7 +8,7 @@ Read this first, then [DATA_ACCESS.md](DATA_ACCESS.md) for the outside services 
 - **Data comes from three places:**
   - files bundled in `public/`, built once by `scripts/*.py` and committed;
   - public astronomy services, called straight from the browser: CDS VizieR, GAVO and SIMBAD, plus OpenStreetMap for place names and map tiles;
-  - after Gaia DR4 (2 December 2026), ESA's archive, through a small optional proxy in `proxy/`.
+  - Gaia DR4 (public since 2 December 2026), ESA's archive, through the gateway in `proxy/`.
   - later, optionally, our own catalogue server instead of VizieR/GAVO/SIMBAD: set `VITE_API_BASE` at build time. The contract, security and privacy rules are in [BACKEND.md](BACKEND.md).
 - **One settings file.** Every service URL, the repository link and the DR4 settings are in `src/config.ts`.
 - **Locked down by default.** The build writes a Content-Security-Policy listing exactly the services in `config.ts` (`src/csp.ts`), and refuses unsafe `VITE_*` settings.
@@ -53,7 +53,7 @@ src/
   styles.css             all styles; design tokens at the top
 public/                  bundled data, served as is
 scripts/                 Python scripts that build the bundled data (run rarely; see below)
-proxy/                   Cloudflare Worker for DR4 data (not deployed yet)
+proxy/                   Cloudflare Worker: the Gaia DR4 gateway (code and tests done; deploy it, then set VITE_API_BASE)
 ```
 
 The layers depend downwards only: `components` and `state` use everything; `certificate` uses `draw`, `sky` and `names`; `draw` uses `sky`; `sky`, `names` and `dr4` use only `lib`, `config`, `api` and the `Lang` type; `api` uses only `config` (and `sky`'s types). Keep it that way: it is what lets the logic be tested without a browser.
@@ -65,7 +65,7 @@ The layers depend downwards only: `components` and `state` use everything; `cert
 | `public/naked-eye.json` | `scripts/naked_eye_stars.py` | the "Eye" depth (`sky/gaia.ts`) |
 | `public/sky-chart.json` | `scripts/sky_chart.py` (from d3-celestial) | finder charts, map overlay (`sky/constellation.ts`) |
 | `public/hr-density.png` | `scripts/hr_density.py` (needs `pip install -r scripts/requirements.txt`) | the HR diagram (`draw/hr.ts`; keep `HR_AXES` in step with the script) |
-| `public/dr4-preview.json`, `src/dr4/fixtures/one-source.vot` | `scripts/dr4_prerelease.py` (from ESA's pre-release file) | the DR4 section until real DR4 data is connected; parser test |
+| `src/dr4/fixtures/dr4-preview.json`, `one-source.vot`, `dr4-live-per-source.vot` | `scripts/dr4_prerelease.py` (from ESA's pre-release file); the live one is a real DataLink answer | tests only: the parser and the five-parameter fit. Never shown on the site |
 | `src/sky/calibration.fixtures.json` | `scripts/calibration_stars.py` | star-type calibration test |
 | `public/og-image.png`, `public/story-{en,es,ca}.png`, `public/apple-touch-icon.png` | `scripts/share_cards.sh` (renders `scripts/og_image.html`) | link previews, the Instagram story card, the home-screen icon |
 
@@ -78,7 +78,7 @@ Country outlines come from the `world-atlas` npm package. Nothing needs rebuildi
 - **Nominatim and OSM tiles are rate-limited for the whole site, not per visitor.** See DATA_ACCESS.md §2 before any launch or press. Change providers in `config.ts`.
 - **The canvas palette (`draw/theme.ts`) mirrors the CSS tokens (`styles.css`).** Change both together.
 - **Translations:** add a key to `i18n/en.ts` first. TypeScript then reports where `es.ts` and `ca.ts` are missing it, and `i18n.test.ts` checks that `{placeholders}` match.
-- **DR4 day (2 December 2026):** the site switches its wording automatically. Showing each star's *own* DR4 data needs the proxy deployed. See the checklist in DATA_ACCESS.md §1.
+- **Gaia DR4 (public since 2 December 2026):** stars and each star's own epoch data come from the gateway. Labels say "Gaia DR4" when `VITE_API_BASE` is set and "Gaia DR3" otherwise (`RELEASE` in `src/config.ts`). See DATA_ACCESS.md §1.
 
 ## Working on it
 
@@ -100,9 +100,10 @@ npm run build          # static site in dist/
 - **The site:** pushing to `main` runs `.github/workflows/deploy.yml`. It runs lint, the format check, the tests and the build, then publishes to GitHub Pages. One-time setup: *Settings → Pages → Source: GitHub Actions*.
   - The site is served from `/my-gaia-star/`. For a custom domain, build with `BASE_PATH=/`.
   - To host elsewhere, upload `dist/` to any static host.
-- **The DR4 proxy (optional):**
+- **The gateway (needed for Gaia DR4):** ESA's archive cannot be called from a browser, so `proxy/worker.js` speaks the v1 contract of [BACKEND.md](BACKEND.md) on top of it.
   1. Set `ALLOWED_ORIGIN` in `proxy/wrangler.toml`.
-  2. Run `cd proxy && npx wrangler deploy`.
-  3. Rebuild the site with `VITE_DR4_PROXY=<the worker's URL>`.
-- **Our own catalogue server (optional, not built yet):** build with `VITE_API_BASE=https://…`. Read [BACKEND.md](BACKEND.md) first; it lists what the server must do for security and privacy.
+  2. Run `cd proxy && npx wrangler deploy`, and leave Workers Logs off.
+  3. Set the repository variable `VITE_API_BASE` to the worker's URL (Settings → Secrets and variables → Actions → Variables) and re-run the Deploy workflow. For a local build: `VITE_API_BASE=<url> npm run build`.
+  Without `VITE_API_BASE` the site still builds and shows Gaia DR3 from the public services.
+- **Replacing the gateway with our own database later:** keep the same v1 contract; read [BACKEND.md](BACKEND.md) for the security and privacy checklist.
 - **If you move the repository:** update `REPO_URL` in `src/config.ts` and the `User-Agent` in `proxy/worker.js`.
