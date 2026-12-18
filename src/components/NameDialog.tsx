@@ -1,3 +1,4 @@
+import { RELEASE } from '../config';
 import { useState } from 'react';
 import { LANGS, useI18n, type Key, type Lang } from '../i18n';
 import {
@@ -76,7 +77,7 @@ function recipe(id: string, mixed: bigint, choices: number[], english: string) {
 words = json.load(open("my-gaia-star-words.json"))
 
 M = 2**63                               # all arithmetic modulo 2^63
-x = ${id}${' '.repeat(Math.max(2, 36 - id.length))}# Gaia DR3 source_id
+x = ${id}${' '.repeat(Math.max(2, 36 - id.length))}# Gaia ${RELEASE} source_id
 x = x * ${hex(SCRAMBLE.C1)} % M
 x ^= x >> ${SCRAMBLE.S1}
 x = x * ${hex(SCRAMBLE.C2)} % M

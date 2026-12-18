@@ -2,7 +2,7 @@
 Gaia DR4 pre-release (June 2026): epoch astrometry for 12 sources.
 
 Turns ESA's VOTable into two files:
-  public/dr4-preview.json            what the site shows until DR4 is public
+  src/dr4/fixtures/dr4-preview.json  test data for the epoch-astrometry fit (not shown on the site)
   src/dr4/fixtures/one-source.vot    one source, untouched, so the browser's
                                      VOTable parser is tested on the real format
 
@@ -113,7 +113,7 @@ def main(src):
             'transits': transits,
         })
 
-    out = ROOT / 'public' / 'dr4-preview.json'
+    out = ROOT / 'src' / 'dr4' / 'fixtures' / 'dr4-preview.json'
     out.write_text(json.dumps({
         'release': 'Gaia DR4 pre-release (June 2026), epoch astrometry',
         'url': 'https://www.cosmos.esa.int/web/gaia/dr4-prerelease',

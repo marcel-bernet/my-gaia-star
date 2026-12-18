@@ -43,7 +43,7 @@ function ZenithFigure({ label, zenith, horizon }: { label: string; zenith: strin
   );
 }
 
-// Counts from Gaia DR3 (GAVO TAP, gaia.dr3lite), queried October 2026.
+// Counts from Gaia DR3 (GAVO TAP, gaia.dr3lite), queried October 2026. Not yet re-counted on DR4.
 const BOWL_STARS = 136_457; // inside the quadrilateral Dubhe–Merak–Phecda–Megrez, ~44 deg²
 const PER_DOT = 100;
 

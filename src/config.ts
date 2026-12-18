@@ -5,8 +5,8 @@
  *
  * Build-time settings come from environment variables:
  *   BASE_PATH       URL path the site is served from (vite.config.ts; default /my-gaia-star/)
- *   VITE_DR4_PROXY  base URL of the DR4 epoch-data proxy (proxy/worker.js); unset = preview data only
- *   VITE_API_BASE   base URL of our own catalogue server (docs/BACKEND.md); unset = the public services below
+ *   VITE_DR4_PROXY  base URL of the DR4 epoch-data proxy (proxy/worker.js); unset = no DR4 epoch data (unless VITE_API_BASE is set)
+ *   VITE_API_BASE   base URL of our own catalogue server (docs/BACKEND.md): Gaia DR4. Unset = the public services below: Gaia DR3 only
  *
  * VITE_* values are compiled into the public JavaScript: never put a key,
  * token or password in one (vite.config.ts refuses to build if it looks like you did).
@@ -42,8 +42,18 @@ export const SERVICES = {
 export const simbadUrl = (gaiaDr3Id: string) =>
   `https://simbad.cds.unistra.fr/simbad/sim-id?Ident=${encodeURIComponent(`Gaia DR3 ${gaiaDr3Id}`)}`;
 
+/**
+ * The Gaia release the site shows. DR4 comes from our gateway (ESA's archive
+ * cannot be called from a browser); a build without VITE_API_BASE can only
+ * reach the public services, which still serve DR3.
+ */
+export const RELEASE: 'DR3' | 'DR4' = env.VITE_API_BASE ? 'DR4' : 'DR3';
+
 /** Gaia DR4 publication: 2 December 2026, about 12:00 CET. */
 export const DR4_RELEASE = new Date('2026-12-02T11:00:00Z');
+
+/** A star's own DR4 data (passes and pixels) starts loading this long after the star is picked. */
+export const DR4_AUTO_LOAD_MS = 5_000;
 
 /** Base URL of the DR4 epoch-data proxy, if this build has one. */
 export const DR4_PROXY: string | undefined = env.VITE_DR4_PROXY || undefined;

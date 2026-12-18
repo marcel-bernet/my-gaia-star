@@ -1,3 +1,4 @@
+import { RELEASE } from '../config';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { useI18n } from '../i18n';
 import { localWallTime } from '../sky/time';
@@ -130,7 +131,9 @@ export default function StarFinder({
             aria-label={t('find.paste')}
           />
           {pasteMsg && <p className="hint">{pasteMsg}</p>}
-          <p className="mono finder-for">Gaia DR3 {nameId}</p>
+          <p className="mono finder-for">
+            Gaia {RELEASE} {nameId}
+          </p>
         </>
       )}
 

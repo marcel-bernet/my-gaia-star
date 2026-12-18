@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { RELEASE } from '../config';
 import { ca } from './ca';
 import { en, type Dict, type Key } from './en';
 import { es } from './es';
@@ -38,7 +39,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   const value = useMemo(() => {
     const dict = DICTS[lang];
     const t: T = (key, vars) => {
-      let s = dict[key] ?? en[key];
+      let s = (dict[key] ?? en[key]).replaceAll('{release}', RELEASE);
       if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, String(v));
       return s;
     };

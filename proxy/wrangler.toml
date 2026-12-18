@@ -1,5 +1,7 @@
-# Cloudflare Worker for DR4 epoch data. Deploy with:  cd proxy && npx wrangler deploy
-# Then build the site with VITE_DR4_PROXY=https://my-gaia-star-dr4.<your-account>.workers.dev
+# Cloudflare Worker: the catalogue gateway (Gaia DR4 cone, star, literature, epoch data). Deploy with:
+#   cd proxy && npx wrangler deploy
+# Then build the site with VITE_API_BASE=https://my-gaia-star-dr4.<your-account>.workers.dev
+# (in CI: set the repository variable VITE_API_BASE). Keep Workers Logs off: cone requests carry visitors' zenith positions.
 name = "my-gaia-star-dr4"
 main = "worker.js"
 compatibility_date = "2026-10-01"

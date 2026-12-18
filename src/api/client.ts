@@ -14,6 +14,7 @@ import {
   BadResponse,
   coneRequest,
   MAX_RESPONSE_BYTES,
+  MAX_VOTABLE_BYTES,
   parseCone,
   parseLiteratureResponse,
   parseStarById,
@@ -27,10 +28,18 @@ export const apiEnabled = () => Boolean(API_BASE);
 export class ApiUnavailable extends Error {}
 
 const TIMEOUT_MS = 20_000;
+/** ESA's DataLink took 10–45 s for one star in DR4's first week and often failed once first (the gateway retries); the server caches each answer for a year. */
+const EPOCH_TIMEOUT_MS = 110_000;
 
-async function request(path: string, init: RequestInit & { accept: string }, signal?: AbortSignal): Promise<Response> {
+async function request(
+  path: string,
+  init: RequestInit & { accept: string },
+  signal?: AbortSignal,
+  timeoutMs = TIMEOUT_MS,
+  maxBytes = MAX_RESPONSE_BYTES,
+): Promise<Response> {
   if (!API_BASE) throw new ApiUnavailable('no API configured');
-  const timeout = AbortSignal.timeout(TIMEOUT_MS);
+  const timeout = AbortSignal.timeout(timeoutMs);
   const { accept, headers, ...rest } = init;
   const res = await fetch(`${API_BASE.replace(/\/$/, '')}${path}`, {
     ...rest,
@@ -45,7 +54,7 @@ async function request(path: string, init: RequestInit & { accept: string }, sig
     throw new ApiUnavailable(String(e));
   });
   const size = Number(res.headers.get('Content-Length'));
-  if (size > MAX_RESPONSE_BYTES) throw new ApiUnavailable('answer too large');
+  if (size > maxBytes) throw new ApiUnavailable('answer too large');
   return res;
 }
 
@@ -100,13 +109,24 @@ export function apiLiterature(id: string, signal?: AbortSignal): Promise<Literat
   });
 }
 
-/** The raw VOTable, or null when DR4 has no epoch data for the star. */
-export async function apiEpochAstrometry(id: string, signal?: AbortSignal): Promise<string | null> {
+/** The raw VOTable of an epoch product, or null when DR4 has none for the star. */
+async function epochVotable(path: string, id: string, signal?: AbortSignal): Promise<string | null> {
   if (!SOURCE_ID.test(id)) return null;
-  const res = await request(paths.epochAstrometry(id), { method: 'GET', accept: 'application/x-votable+xml' }, signal);
+  const res = await request(
+    path,
+    { method: 'GET', accept: 'application/x-votable+xml' },
+    signal,
+    EPOCH_TIMEOUT_MS,
+    MAX_VOTABLE_BYTES,
+  );
   if (res.status === 404) return null;
   if (!res.ok) throw new ApiUnavailable(`HTTP ${res.status}`);
   const body = await res.text();
-  if (body.length > MAX_RESPONSE_BYTES * 5) throw new ApiUnavailable('answer too large');
+  if (body.length > MAX_VOTABLE_BYTES) throw new ApiUnavailable('answer too large');
   return body;
 }
+
+export const apiEpochAstrometry = (id: string, signal?: AbortSignal) => epochVotable(paths.epochAstrometry(id), id, signal);
+
+/** The raw pixel windows of every pass (about 1 MB), or null when DR4 has none. */
+export const apiEpochImage = (id: string, signal?: AbortSignal) => epochVotable(paths.epochImage(id), id, signal);

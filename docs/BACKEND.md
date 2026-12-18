@@ -1,6 +1,8 @@
 # Our own catalogue server: the contract, and how to run it safely
 
-Status 31 October 2026: **not built.** The site is ready for it: set one build variable and it stops calling the public services and calls this server instead. This page is the spec for whoever builds the server.
+Status 4 December 2026: **a first implementation exists:** `proxy/worker.js`, a Cloudflare Worker that serves this contract on top of ESA's Gaia DR4 archive (TAP and DataLink), with tests in `proxy/worker.test.js`. Set one build variable and the site stops calling the public services and calls the gateway instead. A database of our own can replace it later, behind the same contract; this page is the spec.
+
+What the Worker does not do yet: per-IP rate limiting (use Cloudflare's rate-limiting rules on the route) and a global concurrency cap. It never logs request bodies, but Cloudflare's own logging must stay off for it (see the privacy list in §5).
 
 Read [ARCHITECTURE.md](ARCHITECTURE.md) first, and [DATA_ACCESS.md](DATA_ACCESS.md) for the public services this replaces.
 
@@ -33,6 +35,7 @@ When `VITE_API_BASE` is set:
 | A star by its Gaia ID (`starById`, same file) | VizieR, then GAVO | `GET /v1/stars/{id}` |
 | Literature check (`lookUp` in `src/sky/simbad.ts`) | SIMBAD, then the CfA mirror | `GET /v1/literature/{id}` |
 | DR4 epoch astrometry (`fetchLive` in `src/dr4/source.ts`) | `VITE_DR4_PROXY` | `GET /v1/epoch-astrometry/{id}` |
+| DR4 raw pixels (`fetchPixels`, same file) | `VITE_DR4_PROXY` | `GET /v1/epoch-image/{id}` |
 | Naked-eye stars | bundled `public/naked-eye.json` | unchanged |
 | Place names, map tiles | OpenStreetMap | unchanged (see DATA_ACCESS.md §2) |
 
@@ -82,6 +85,10 @@ Response: `{ "known": false }` or `{ "known": true, "name": "HD 1", "papers": 77
 
 A BINARY2 VOTable (`application/x-votable+xml`), the same format `proxy/worker.js` returns, or `404`. Immutable per release. The existing Cloudflare Worker, mounted under `/v1`, already satisfies this endpoint.
 
+### `GET /v1/epoch-image/{id}`
+
+The raw pixel windows of every pass: ESA's `EPOCH_IMAGE` DataLink product, a BINARY2 VOTable of about 0.2–1.2 MB, or `404`. Requested only when the visitor asks for the pixels. Immutable per release; cache it like epoch astrometry. The columns the site reads are listed in `src/dr4/pixels.ts`.
+
 ### Errors
 
 Any non-2xx status (other than the 404s above) means "unavailable" to the site: `429` when rate-limited, `503` when the database is unreachable. Send a short plain-text or JSON body. **Never send stack traces, SQL or hostnames.**
@@ -130,7 +137,7 @@ What the operator must do (put this in a short privacy note on the site when the
 - [ ] **Don't log cone bodies.** Access logs may keep method, path, status and duration. For `/v1/cone` the path carries nothing, which is why it is a POST.
 - [ ] **Don't keep IPs** beyond the rate limiter's memory window. If logs must contain them, truncate them (IPv4 /24, IPv6 /48) and keep logs ≤ 7 days.
 - [ ] **No analytics or third-party scripts** on the API or the site. The CSP blocks third-party scripts on the site anyway.
-- [ ] **No caching of cone answers** anywhere (`Cache-Control: no-store` on `/v1/cone`). Do cache `/v1/stars`, `/v1/literature` and `/v1/epoch-astrometry`.
+- [ ] **No caching of cone answers** anywhere (`Cache-Control: no-store` on `/v1/cone`). Do cache `/v1/stars`, `/v1/literature`, `/v1/epoch-astrometry` and `/v1/epoch-image`.
 - [ ] If a CDN or reverse proxy sits in front, check that *its* logs follow the same rules. Many keep full URLs and IPs by default.
 - [ ] Under the GDPR (the server would be in the EU), position data is personal data. Keeping no logs of it is the simplest compliance. Note the processing in the privacy note, and check with the hosting institution's data-protection officer.
 

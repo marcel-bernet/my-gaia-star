@@ -3,8 +3,8 @@
  * one along-scan position per CCD it crossed.
  *
  * The same shape comes from two places: the June 2026 pre-release bundled
- * with the site (public/dr4-preview.json, built by scripts/dr4_prerelease.py),
- * and — once DR4 is public — ESA's DataLink VOTables, parsed here.
+ * (src/dr4/fixtures/dr4-preview.json, built by scripts/dr4_prerelease.py; used by
+ * the tests only, never shown) and ESA's DataLink VOTables, parsed here.
  *
  * What a measurement is: `w`, the star's offset in milliarcseconds from a
  * fixed reference point (ra0, dec0), measured *along the scan direction*
@@ -190,14 +190,36 @@ export function parseVotableRows(xml: string): Record<string, unknown>[] {
   return rows;
 }
 
-/** DR4 `epoch_astrometry` VOTable → one EpochAstrometry per source in it. */
+/** Table-level <PARAM name value> pairs (not the column data). */
+function votableParams(xml: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [tag] of xml.matchAll(/<PARAM\b[^>]*>/g)) {
+    const name = tag.match(/\bname="([^"]*)"/)?.[1];
+    const value = tag.match(/\bvalue="([^"]*)"/)?.[1];
+    if (name && value !== undefined) out[name] = value;
+  }
+  return out;
+}
+
+/**
+ * DR4 `epoch_astrometry` VOTable → one EpochAstrometry per source in it.
+ * ESA's pre-release file had source_id, ra0 and dec0 as columns of a many-star
+ * table; the DataLink answer for one star (DR4, December 2026) has them as
+ * table-level PARAMs. Both are read.
+ */
 export function fromVotable(xml: string): EpochAstrometry[] {
   const bySource = new Map<string, EpochAstrometry>();
+  const params = votableParams(xml);
   for (const r of parseVotableRows(xml)) {
-    const id = String(r.source_id);
+    const id = String(r.source_id ?? params.source_id);
     let s = bySource.get(id);
     if (!s) {
-      s = { sourceId: id, ra0: r.ra0 as number, dec0: r.dec0 as number, transits: [] };
+      const ra0 = Number(r.ra0 ?? params.ra0);
+      const dec0 = Number(r.dec0 ?? params.dec0);
+      // Without the reference position nothing can be drawn: fail, so the page says so rather than showing blank plots.
+      if (!/^\d+$/.test(id) || !Number.isFinite(ra0) || !Number.isFinite(dec0))
+        throw new Error('epoch astrometry VOTable has no source_id / ra0 / dec0');
+      s = { sourceId: id, ra0, dec0, transits: [] };
       bySource.set(id, s);
     }
     const times = r.obs_time_tcb as bigint[];

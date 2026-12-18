@@ -65,7 +65,7 @@ export const ca: Dict = {
   'fact.rv.away': 'allunyant-se',
   'fact.rv.towards': 'apropant-se',
   'fact.position': 'Posició',
-  'fact.id': 'Gaia DR3',
+  'fact.id': 'Gaia {release}',
   'action.certificate': 'Registre d’observació',
   'action.share': 'Comparteix',
   'share.title': 'Comparteix el teu estel',
@@ -86,7 +86,7 @@ export const ca: Dict = {
   'share.instagram.shared': 'Tria Instagram i afegeix l’enllaç copiat amb un adhesiu d’enllaç.',
   'share.subject': 'He trobat el meu estel ✨',
   'share.aStar': 'Un estel',
-  'share.text.name': '✨ L’estrella sobre meu: Gaia DR3 {id}, «{name}»',
+  'share.text.name': '✨ L’estrella sobre meu: Gaia {release} {id}, «{name}»',
   'share.text.what': '{what}, just a sobre de {place} el {moment}.',
   'share.text.whatFar': '{what}, a {ly} anys llum, just a sobre de {place} el {moment}.',
   'share.text.known': '🔭 Els astrònoms el coneixen com a {name}.',
@@ -178,11 +178,11 @@ export const ca: Dict = {
   'about.p2':
     'Els estels es dibuixen al mapa a sota d’on brillen: un grau de cel des del zenit esdevé un grau sobre el terreny, en la mateixa direcció.',
   'about.p3':
-    'Tot funciona al teu navegador. Les dades estel·lars vénen de Gaia DR3 servit per CDS VizieR (Estrasburg) i GAVO (Heidelberg); la consulta bibliogràfica, de SIMBAD (CDS); la vista prèvia de DR4, de la prepublicació de l’ESA de juny de 2026; els noms de llocs, d’OpenStreetMap Nominatim; el mapa, d’OpenStreetMap; les cartes de constel·lacions, de d3-celestial (Olaf Frohn).',
+    'Tot funciona al teu navegador excepte una petita passarel·la, que demana les estrelles a l’arxiu Gaia de l’ESA en nom teu perquè l’arxiu no es pot consultar des d’una pàgina web. La passarel·la veu la posició del teu zenit per poder trobar les teves estrelles, i està configurada per no registrar-la. Les dades estel·lars vénen de Gaia DR4 (ESA); la consulta bibliogràfica, de SIMBAD (CDS); els noms de llocs, d’OpenStreetMap Nominatim; el mapa, d’OpenStreetMap; les cartes de constel·lacions, de d3-celestial (Olaf Frohn).',
   close: 'Tanca',
   language: 'Idioma',
   'about.p4':
-    'El 2 de desembre de 2026 Gaia DR4 publica per primer cop les mesures en brut que hi ha darrere del catàleg: cada pas per sobre de cada estrella i els píxels que Gaia va enregistrar. Quan surti, cada estrella hi mostrarà les seves.',
+    'El 2 de desembre de 2026 Gaia DR4 va publicar per primer cop les mesures en brut que hi ha darrere del catàleg: cada pas per sobre de cada estrella i els píxels que Gaia va enregistrar. Cada estrella hi mostra els seus propis passos.',
   kicker: 'Una finestra pública al catàleg Gaia de l’ESA',
   'stat.dr3': 'estrelles a Gaia DR3',
   'stat.dr4': 'fonts a Gaia DR4',
@@ -198,7 +198,7 @@ export const ca: Dict = {
   'papers.one': 'un article',
   'papers.many': '{n} articles',
   fig: 'Fig. {n}',
-  'table.measurements': 'Mesures de Gaia DR3',
+  'table.measurements': 'Mesures de Gaia {release}',
   table: 'Taula {n}',
   'dr4.kicker': 'Gaia DR4 · vista prèvia',
   'dr4.title': 'Cada cop que Gaia va mirar',
@@ -210,18 +210,34 @@ export const ca: Dict = {
   'dr4.lead.out':
     'El {date} l’ESA va publicar les observacions en brut de Gaia: cada passada de la nau sobre cada estrella i la posició que va mesurar a cada CCD. Per a gairebé totes les estrelles, ningú no les ha mirat encara.',
   'dr4.standin.out':
-    'Aquest web encara no està connectat a l’arxiu de Gaia DR4, així que les figures mostren una estrella real de l’avançament de juny de 2026 de l’ESA, d’una brillantor semblant a la de la teva, dibuixada en blanc.',
-  'dr4.standin':
-    'Fins aleshores, les figures mostren una estrella real de l’avançament de juny de 2026 de l’ESA, d’una brillantor semblant a la de la teva, dibuixada en blanc. Les mesures de la teva estrella la substituiran, en taronja.',
+    'Aquesta versió del web no està connectada a l’arxiu de Gaia DR4, així que no es poden mostrar les mesures pròpies de la teva estrella.',
+  'dr4.standin': 'Les mesures pròpies de la teva estrella apareixeran aquí quan surti Gaia DR4.',
+  'dr4.idle':
+    'Les mesures pròpies i els píxels de la teva estrella (prop d’1 MB) vénen de l’arxiu de l’ESA, que triga 30–60 segons. La càrrega comença {s} segons després de triar una estrella; prem el botó per començar ara.',
+  'dr4.retry': 'Torna-ho a provar',
+  'dr4.load': 'Carrega els passos i els píxels d’aquesta estrella',
+  'dr4.loading': 'Demanant a l’arxiu de l’ESA les mesures pròpies i els píxels de la teva estrella de Gaia DR4.',
+  'dr4.loading.label': 'Baixant de l’arxiu Gaia de l’ESA',
+  'dr4.waited': '{s} s · normalment 30–40',
+  'dr4.slow': 'L’ESA va lenta avui, seguim esperant',
+  'dr4.cancel': 'Cancel·la',
+  'dr4.pixels.kicker': 'Com veu Gaia una estrella',
+  'dr4.pixels': 'Els píxels darrere de cada número',
+  'dr4.pixels.load': 'Carrega els píxels en brut',
+  'dr4.pixels.hint':
+    'A cada pas Gaia llegeix una petita finestra de píxels al voltant de l’estrella a cada CCD que creua, i cada número d’aquesta pàgina es mesura en finestres com aquestes. Això carrega les reals del pas que triïs a dalt: prop d’1 MB de l’arxiu de l’ESA, 30–60 segons.',
+  'dr4.pixels.loading': 'Baixant els píxels en brut de l’arxiu Gaia de l’ESA',
+  'dr4.pixels.none': 'L’arxiu de l’ESA no té píxels d’aquesta estrella.',
+  'dr4.pixels.nopass': 'Aquest pas no té finestres de píxels a l’arxiu.',
+  'dr4.pixels.error': 'No s’han pogut obtenir els píxels ara mateix.',
+  'dr4.pixels.sample.2d': 'Una mostra fa 59 mil·lisegons d’arc al llarg de l’escombrada i 177 a l’ample.',
+  'dr4.pixels.sample.1d':
+    'Una mostra fa 59 mil·lisegons d’arc al llarg de l’escombrada; aquesta estrella és feble, així que Gaia va enviar finestres 1-D, amb una sola mostra que abasta els 2,1 segons d’arc a l’ample de l’escombrada.',
+  'dr4.pixels.caption':
+    'Les mostres reals que Gaia va enregistrar en el pas del {date}: la finestra del Sky Mapper que detecta primer l’estrella, i després les finestres dels nou CCD del camp astromètric, que creua l’un darrere l’altre. L’estrella viatja d’esquerra a dreta per cada finestra; cada quadrat és una mostra, més clar com més electrons, amb cada finestra ajustada a la seva pròpia mostra més brillant. {sample} Toca un altre pas a dalt per veure’n els píxels.',
   'dr4.live': 'Aquestes són les mesures de la teva estrella a Gaia DR4.',
-  'dr4.notFound':
-    'Gaia DR4 no té astrometria per època d’aquesta estrella; aquí tens una de la prepublicació amb una brillantor semblant.',
-  'dr4.error': 'Ara mateix no s’ha pogut accedir a les dades de Gaia DR4; aquí tens una estrella de la prepublicació.',
-  'dr4.sample': 'Estrella de la prepublicació',
-  'dr4.group.parallax': 'estrella',
-  'dr4.group.magnitude': 'estrella',
-  'dr4.group.qso': 'quàsar',
-  'dr4.group.orbit': 'amb companya',
+  'dr4.notFound': 'Gaia DR4 no té astrometria per èpoques d’aquesta estrella.',
+  'dr4.error': 'No s’ha pogut accedir a les dades de Gaia DR4 ara mateix.',
   'dr4.timeline': 'Passos per sobre de l’estrella, 2014–2020',
   'dr4.timeline.caption':
     'Cada marca és un pas pel pla focal de Gaia, {n} en total; les més altes van fer servir més CCD. Toca’n una per seguir-la a les altres figures.',
@@ -229,16 +245,39 @@ export const ca: Dict = {
   'dr4.wobble': 'El seu camí pel cel',
   'dr4.wobble.caption':
     'Tot el que va mesurar Gaia, sense treure res: l’estrella es desplaça pel cel (el seu moviment propi) mentre traça un bucle cada any, l’òrbita de la Terra reflectida en la seva posició (la seva paral·laxi). La línia gruixuda és la trajectòria ajustada, amb un punt cada tres mesos; cada línia grisa és una passada. Gaia només fixa l’estrella al llarg del seu escombratge, així que l’estrella és en algun punt d’aquesta línia.',
-  'dr4.wobble.qso':
-    'Un quàsar és a milers de milions d’anys llum: no hi ha desplaçament ni bucle, només soroll de mesura al voltant d’un punt fix. Gaia en fa servir mig milió per ancorar el seu mapa del cel.',
   'dr4.residuals': 'El que el model no explica',
   'dr4.residuals.single':
     'Després d’ajustar posició, paral·laxi i moviment propi, la dispersió és de {rms} mas: el que correspon a una estrella sola.',
   'dr4.residuals.wobble':
     'Després d’ajustar posició, paral·laxi i moviment propi, l’estrella encara es desvia {uwe} vegades més del que permeten els seus errors: probablement alguna cosa invisible l’estira.',
-  'dr4.pixels': 'Els píxels darrere de cada número',
-  'dr4.pixels.caption':
-    'Un esquema, no dades reals: Gaia no guarda imatges del cel. A cada passada llegeix una petita finestra de píxels al voltant de l’estrella a cadascun dels {n} CCD que travessa ({window}), i cada número d’aquesta pàgina es mesura en finestres com aquestes. Gaia DR4 publica les reals a partir del {date}.',
+  'cert.epoch.record': 'Registre d’èpoques',
+  'cert.epoch.first.title': 'Molt probablement, ets la primera persona que mira les mesures en brut de Gaia d’aquesta estrella.',
+  'cert.epoch.first.body':
+    'Cap article no l’ha destacada, i els seus {n} passos, del 2014 al 2020, es van fer públics només el {date}. Cadascun és real: una posició mesurada a cada CCD i els píxels d’on surt.',
+  'cert.epoch.known.title': 'Les mesures en brut de Gaia de {name}',
+  'cert.epoch.known.body':
+    'Ha estat estudiada (SIMBAD la recull en {papers}), però els seus passos individuals es van fer públics només el {date}.',
+  'cert.epoch.unsure.title': 'Les mesures en brut de Gaia d’aquesta estrella',
+  'cert.epoch.unsure.body':
+    'Es van fer públiques el {date}, i gairebé ningú no les haurà mirat encara. Ara mateix no s’ha pogut consultar la literatura.',
+  'cert.epoch.stat.passes': 'Passos',
+  'cert.epoch.stat.parallax': 'Paral·laxi',
+  'cert.epoch.stat.pm': 'Moviment propi',
+  'cert.epoch.stat.rms': 'Dispersió després de l’ajust',
+  'cert.epoch.cap.timeline': '{n} passos pel pla focal de Gaia, del 2014 al 2020; les marques més altes van fer servir més CCD.',
+  'cert.epoch.cap.sel': 'En taronja: el pas els píxels del qual es veuen a baix.',
+  'cert.epoch.cap.path.zoomed':
+    'Esquerra: la trajectòria ajustada i cada pas (línies grises, cadascuna situa l’estrella només al llarg de la seva escombrada). Dreta: sense la deriva, queda el bucle anual, que és l’òrbita de la Terra vista en la posició de l’estrella.',
+  'cert.epoch.cap.path.plain':
+    'La trajectòria ajustada i cada pas (línies grises, cadascuna situa l’estrella només al llarg de la seva escombrada). El bucle anual és l’òrbita de la Terra vista en la posició de l’estrella.',
+  'cert.epoch.cap.residuals': 'El que deixa l’ajust de cinc paràmetres, pas a pas: {rms} mas.',
+  'cert.epoch.cap.pixels':
+    'Les mostres reals del pas del {date}: la finestra del Sky Mapper i després els CCD astromètrics, tal com Gaia les va enviar. {sample}',
+  'cert.epoch.offer':
+    'Afegeix una segona pàgina amb les mesures pròpies d’aquesta estrella a Gaia DR4: cada pas, la seva trajectòria pel cel i els píxels reals. L’arxiu de l’ESA triga uns 30–60 segons.',
+  'cert.epoch.add': 'Afegeix la pàgina d’èpoques',
+  'cert.epoch.include': 'Inclou la pàgina d’èpoques',
+  'cert.page': 'Pàgina {n}',
   'cert.record': 'Registre d’observació',
   'cert.firstLook.body':
     'No figura a SIMBAD, la base de dades dels objectes estudiats individualment a la literatura astronòmica, segons la consulta del {date}.',
@@ -252,7 +291,6 @@ export const ca: Dict = {
     'Aquesta estrella es desplaça tant que el seu bucle anual es perd en la línia, així que el panell b treu el desplaçament: el que queda és el bucle sol, l’òrbita de la Terra traçada en la posició de l’estrella.',
   'dr4.wobble.full': '2014–2020',
   'dr4.wobble.year': 'Sense el desplaçament: el bucle anual',
-  'dr4.pixels.kicker': 'Com veu Gaia una estrella',
   'chart.north': 'N',
   'chart.east': 'E',
   'card.where.ground':
@@ -278,9 +316,9 @@ export const ca: Dict = {
   'find.when.zone': 'Data i hora d’on ets ara.',
   'find.go': 'Porta-m’hi',
   'find.looking': 'Cercant-la…',
-  'find.none.id': 'Cap estrella de Gaia DR3 no té aquest ID.',
+  'find.none.id': 'Cap estrella de Gaia {release} no té aquest ID.',
   'find.none.name':
-    'Cap estrella de Gaia DR3 no té aquestes paraules. Només 1.800 milions dels 9,2 trilions de frases possibles corresponen a una estrella, així que copia-les exactament.',
+    'Cap estrella de Gaia {release} no té aquestes paraules. Només uns 2.000 milions dels 9,2 trilions de frases possibles corresponen a una estrella, així que copia-les exactament.',
   'action.copy.name': 'Copia les paraules',
   'action.copied.name': 'Paraules copiades',
   'action.copy.id': 'Copia l’ID',
@@ -298,7 +336,7 @@ export const ca: Dict = {
   'name.how.p5':
     'I funciona al revés: escriu o enganxa les paraules, en qualsevol de les tres llengües, a «Cerca una estrella pel seu número de Gaia», i es tornen a convertir en el número, i el número en l’estrella.',
   'name.how.p6':
-    'Hi ha 9,2 trilions de frases possibles i només 1.800 milions d’estrelles a Gaia DR3, així que gairebé cap frase no correspon a una estrella. Copia les paraules exactament. Són una codificació del número pròpia d’aquest web, no un nom: només la Unió Astronòmica Internacional posa nom a les estrelles, i els noms d’estrelles no es poden comprar.',
+    'Hi ha 9,2 trilions de frases possibles i només uns 2.000 milions d’estrelles a Gaia {release}, així que gairebé cap frase no correspon a una estrella. Copia les paraules exactament. Són una codificació del número pròpia d’aquest web, no un nom: només la Unió Astronòmica Internacional posa nom a les estrelles, i els noms d’estrelles no es poden comprar.',
   'name.slot.count': 'Quants',
   'name.slot.creature': 'Qui',
   'name.slot.trait': 'Com són',
@@ -331,7 +369,7 @@ export const ca: Dict = {
   'point.a.gaia.1':
     'Una nau de l’Agència Espacial Europea que va passar més de deu anys a 1,5 milions de km de la Terra, girant a poc a poc i escombrant tot el cel una vegada i una altra. La seva única feina: mesurar on són les estrelles amb moltíssima precisió. Precisió de «el gruix d’un cabell vist a 1.000 km».',
   'point.a.gaia.2':
-    'Veure com cada estrella es balanceja una mica mentre la Terra fa la volta al Sol en dona la distància. Fes-ho amb 1.800 milions d’estrelles i tens el millor mapa en 3D de la nostra galàxia que s’ha fet mai. I això és només un 1 % de la Via Làctia, eh.',
+    'Veure com cada estrella es balanceja una mica mentre la Terra fa la volta al Sol en dona la distància. Fes-ho amb 2.000 milions d’estrelles i tens el millor mapa en 3D de la nostra galàxia que s’ha fet mai. I això és només un 1 % de la Via Làctia, eh.',
   'point.q.crowded': 'Fins a quin punt està atapeït el cel, de debò?',
   'point.a.crowded.1':
     'Busca el Carro de l’Óssa Major: les set estrelles brillants en forma de cassó del cel del nord. Ara mira dins del quadrilàter de les seves quatre estrelles. Amb un cel perfectament fosc potser hi veuràs {eye} estrelles febles; des d’una ciutat, pràcticament cap. Sembla buit.',
@@ -348,7 +386,7 @@ export const ca: Dict = {
   'point.dipper.count': '{n} estrelles a dins · cada punt són {per} estrelles',
   'point.q.lonely': 'Per què «ningú no l’ha mirat mai» és bastant fort',
   'point.a.lonely.1':
-    'SIMBAD és la base de dades on els astrònoms apunten cada objecte que s’ha estudiat en un article: estrelles, galàxies, nebuloses, tot. Té uns 20 milions d’objectes. Gaia ha mesurat 1.800 milions d’estrelles. Fes números: encara que totes les entrades de SIMBAD fossin estrelles de Gaia, unes 99 de cada 100 continuarien sent desconegudes per a la literatura.',
+    'SIMBAD és la base de dades on els astrònoms apunten cada objecte que s’ha estudiat en un article: estrelles, galàxies, nebuloses, tot. Té uns 20 milions d’objectes. Gaia ha mesurat 2.000 milions d’estrelles. Fes números: encara que totes les entrades de SIMBAD fossin estrelles de Gaia, unes 99 de cada 100 continuarien sent desconegudes per a la literatura.',
   'point.a.lonely.2':
     'Així que aquestes estrelles existeixen com una fila en una taula i un punt al gràfic d’un milió de punts d’algú. Cadascuna és un sol, potser amb planetes, i ningú no l’ha mirada mai per ella mateixa. Gairebé tot el cel és així. Les estrelles famoses són l’excepció.',
   'point.a.lonely.3':
@@ -374,7 +412,7 @@ export const ca: Dict = {
   'depth.advanced': 'Avançat: fins a quina brillantor',
   'stage.zenith.pending': 'Calculant el teu zenit…',
   'stage.zenith': 'Zenit trobat: {pos}',
-  'stage.catalogue': 'Cercant entre els 1.800 milions d’estrelles de Gaia al seu voltant…',
+  'stage.catalogue': 'Cercant entre els 2.000 milions d’estrelles de Gaia al seu voltant…',
   'stage.literature': 'Consultant la literatura astronòmica',
   'stage.slow': 'Els servidors del catàleg van lents ara mateix. Continuem cercant.',
   'key.what': 'Què és',
@@ -382,10 +420,6 @@ export const ca: Dict = {
   'kind.unknown': 'Una estrella',
   'detail.kicker': 'En detall',
   'detail.title': 'El que va mesurar Gaia',
-  'dr4.example': 'Estrella d’exemple',
-  'dr4.sample.more': 'Altres estrelles de l’avançament',
-  'dr4.pixels.caption.live':
-    'Un esquema: Gaia no guarda imatges del cel. A cada passada va llegir una petita finestra de píxels al voltant de la teva estrella a cadascun dels {n} CCD que va travessar ({window}), i cada número de més amunt es va mesurar en finestres com aquestes. Les reals són a Gaia DR4, publicat el {date}.',
   'footer.by': 'Fet per Marcel Bernet',
   'footer.credit': 'Dades: ESA/Gaia/DPAC · CDS · OSM. Independent; sense vincle amb l’ESA.',
   method: 'Mètode i limitacions',
@@ -395,7 +429,7 @@ export const ca: Dict = {
     'Es calcula al navegador amb astronomy-engine, incloent-hi precessió, nutació i aberració, i està comprovat amb astropy fins a uns 5″. El zenit es mou uns 15′ pel cel cada minut, així que l’estrella sobre un lloc canvia més o menys un cop per minut.',
   'method.catalogue': 'Les estrelles',
   'method.catalogue.body':
-    'Gaia DR3, consultat en directe a CDS VizieR (I/355/gaiadr3), amb el servei TAP de GAVO com a alternativa. La cerca per defecte pren totes les fonts a menys de 400″ del zenit. Les estrelles visibles a ull nu (G < 6) vénen incloses al web.',
+    'Gaia DR4 (ESA, publicat el 2 de desembre de 2026), consultat en directe al servei TAP de l’ESA (gaiadr4.gaia_source) a través de la passarel·la d’aquest web, perquè l’arxiu no envia capçaleres CORS. La cerca per defecte pren totes les fonts a menys de 400″ del zenit. Les estrelles visibles a ull nu (G < 6) vénen incloses al web, construïdes a partir de Gaia DR3. Una compilació sense la passarel·la fa servir Gaia DR3 de CDS VizieR (I/355/gaiadr3), amb el servei TAP de GAVO com a alternativa.',
   'method.star': 'La teva estrella',
   'method.star.body':
     'La font més propera al zenit amb la paral·laxi mesurada al 20 % o millor i amb color BP−RP. Les distàncies són 1/paral·laxi amb una incertesa de primer ordre; no s’aplica cap correcció del punt zero de la paral·laxi ni cap distribució prèvia de distàncies, així que són orientatives.',
@@ -404,10 +438,10 @@ export const ca: Dict = {
     'A partir de la posició de l’estrella respecte a una seqüència principal de referència (Pecaut i Mamajek) al diagrama color–magnitud absoluta, sense corregir l’extinció, i comprovat amb 40 estrelles de tipus espectral conegut. Les estrelles de la seqüència principal s’anomenen després per la temperatura (la GSP-Phot de Gaia o, si no n’hi ha, una d’estimada a partir del color), la mateixa d’on surt el tipus espectral de la taula. Una etiqueta per al públic, no una classificació espectral.',
   'method.literature': 'La consulta a la literatura',
   'method.literature.body':
-    'Es consulta SIMBAD (CDS) en directe per l’identificador «Gaia DR3 <id>». No ser a SIMBAD vol dir que cap article indexat allà no s’ha fixat en aquesta font. Gaia, com tot gran cens, processa les seves estrelles de manera automàtica, i els estudis del catàleg complet les tracten estadísticament; una persona mira una font concreta quan alguna cosa la fa destacar, i això és el que la porta a un article. Per això, per a una estrella en què cap article no s’ha fixat, el web diu que gairebé segur ets la primera persona que la mira per si mateixa si és més feble que G = 17, on hi ha la majoria de les estrelles de Gaia, i que molt probablement si és més brillant, perquè les estrelles brillants es miren de passada (en cartes de cerca, en nits d’observació) sense que se’n publiqui res.',
+    'Es consulta SIMBAD (CDS) en directe pels identificadors Gaia DR3 i DR4 de l’estrella (a través de la passarel·la); quan difereixen, el de DR3 surt de la taula de creuament de DR4. No ser a SIMBAD vol dir que cap article indexat allà no s’ha fixat en aquesta font. Gaia, com tot gran cens, processa les seves estrelles de manera automàtica, i els estudis del catàleg complet les tracten estadísticament; una persona mira una font concreta quan alguna cosa la fa destacar, i això és el que la porta a un article. Per això, per a una estrella en què cap article no s’ha fixat, el web diu que gairebé segur ets la primera persona que la mira per si mateixa si és més feble que G = 17, on hi ha la majoria de les estrelles de Gaia, i que molt probablement si és més brillant, perquè les estrelles brillants es miren de passada (en cartes de cerca, en nits d’observació) sense que se’n publiqui res.',
   'method.dr4': 'Gaia DR4',
   'method.dr4.body':
-    'Fins que surti Gaia DR4 (2 de desembre de 2026), la seva secció mostra una estrella real de l’avançament de juny de 2026 de l’ESA, d’una brillantor semblant, indicada com a tal i dibuixada en blanc. La figura de píxels és sempre un esquema de les finestres de lectura de Gaia. La trajectòria és un ajust de cinc paràmetres (posició, paral·laxi i moviment propi) a l’astrometria per èpoques, calculat al navegador.',
+    'La secció de cada estrella mostra la seva pròpia astrometria per èpoques de Gaia DR4, obtinguda de l’arxiu de l’ESA quan la demanes, i res més: ni estrelles d’exemple ni substitutes. Si no es pot accedir a l’arxiu, o no té dades de l’estrella, la secció ho diu. La trajectòria és un ajust de cinc paràmetres (posició, paral·laxi i moviment propi) a l’astrometria per èpoques, calculat al navegador.',
   'method.names': 'Les paraules',
   'method.names.body':
     'La frase és una codificació reversible del source_id de Gaia, de 63 bits, que fa aquest web perquè el número d’una estrella sigui més fàcil de recordar. No és un nom: només la Unió Astronòmica Internacional posa nom a les estrelles, i els noms d’estrelles no es poden comprar.',

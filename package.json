@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
+    "gateway": "node proxy/dev-server.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",

@@ -29,6 +29,9 @@ export const MAX_STARS = 400;
 /** Answers larger than this are refused unread (a full cone is ~60 kB of JSON). */
 export const MAX_RESPONSE_BYTES = 2_000_000;
 
+/** The epoch products are bigger: the pixel windows of a star with many passes reach a few MB. */
+export const MAX_VOTABLE_BYTES = 12_000_000;
+
 /** A Gaia source_id: a decimal string, never a JS number (19 digits overflow). */
 export const SOURCE_ID = /^\d{1,19}$/;
 
@@ -66,6 +69,8 @@ export const paths = {
   literature: (id: string) => `/${API_VERSION}/literature/${id}`,
   /** DR4 epoch astrometry → BINARY2 VOTable, or 404. Same shape as proxy/worker.js. */
   epochAstrometry: (id: string) => `/${API_VERSION}/epoch-astrometry/${id}`,
+  /** DR4 epoch images (the raw pixel windows of every pass) → BINARY2 VOTable of about 1 MB, or 404. */
+  epochImage: (id: string) => `/${API_VERSION}/epoch-image/${id}`,
 };
 
 // ---- Responses -----------------------------------------------------------------
